@@ -181,7 +181,7 @@ function renderAlumniCard(kitten, alumniIds, today = new Date()) {
 }
 function renderAlumniLitter(litter, kittens, alumniIds, today, paired = false, extraCardMarkup = "", extraCardAfterId = "") {
   const total = getAlumniLitterTotal(litter);
-  const heading = formatAlumniLitter(litter) + " — " + total + (total === 1 ? " kitten" : " kittens");
+  const heading = paired ? formatAlumniLitter(litter) : formatAlumniLitter(litter) + " — " + total + (total === 1 ? " kitten" : " kittens");
   const cards = kittens.map(kitten =>
     `${renderAlumniCard(kitten, alumniIds, today)}${kitten.id === extraCardAfterId ? extraCardMarkup : ""}`
   ).join("");
