@@ -36,9 +36,7 @@ if (nav) {
     matchLink.href = new URL("find-your-match/", homeLink.href).href;
     matchLink.textContent = "Find Your Match";
     matchLink.addEventListener("click", () => { nav.classList.remove("open"); menuToggle?.setAttribute("aria-expanded", "false"); });
-    const eventsLink = Array.from(nav.querySelectorAll("a")).find(link => (link.getAttribute("href") || "").includes("events/"));
-    if (eventsLink) nav.insertBefore(matchLink, eventsLink);
-    else nav.appendChild(matchLink);
+    nav.appendChild(matchLink);
   }
 }
 
