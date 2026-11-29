@@ -6008,3 +6008,14 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
   .adoption-policy-details .adoption-policy-toggle { font-size:11px; }
   .adoption-policy-details > p { padding:0 14px 14px; font-size:13px; }
 }
+
+
+/* Center the paired single-kitten litter headings above their cards. */
+.alumni-litter-pair > .alumni-litter--paired .alumni-litter-heading {
+  justify-content:center !important;
+  text-align:center !important;
+}
+.alumni-litter-pair > .alumni-litter--paired .alumni-litter-heading h2 {
+  width:100%;
+  text-align:center !important;
+}
