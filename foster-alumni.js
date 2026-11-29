@@ -278,16 +278,38 @@ function renderFosterAlumni(kittenList, today = new Date()) {
   });
 
   const litterNumbers = [...new Set([...groups.keys(), ...currentGroups.keys()])].sort((a, b) => b - a);
-  container.innerHTML = litterNumbers.map(litter => {
+  const pairFourthAndFifth =
+    (groups.get(4) || []).length === 1 &&
+    (groups.get(5) || []).length === 1 &&
+    !(currentGroups.get(4) || []).length &&
+    !(currentGroups.get(5) || []).length;
+
+  const renderLitterSection = litter => {
     const kittens = groups.get(litter) || [];
     const waiting = currentGroups.get(litter) || [];
     const configured=(Array.isArray(window.PAWS_LITTER_NOTICES)?window.PAWS_LITTER_NOTICES:[]).filter(n=>Number(n.litter)===Number(litter));
     const legacy=waiting.find(k=>k.alumniNotice)?.alumniNotice;
     const notices=configured.length?configured:(legacy?[{...legacy,enabled:legacy.enabled!==false,kittenIds:waiting.map(k=>String(k.id))}]:[{enabled:true,kittenIds:waiting.map(k=>String(k.id))}]);
     const noticeMarkup=waiting.length?notices.map(n=>renderTemporaryAlumniCard(litter,waiting,n)).join(""):"";
-    if (kittens.length) return renderAlumniLitter(litter, kittens, alumniIds, today, false, noticeMarkup, kittens[kittens.length - 1]?.id || "");
+    if (kittens.length) return renderAlumniLitter(litter, kittens, alumniIds, today, pairFourthAndFifth, noticeMarkup, kittens[kittens.length - 1]?.id || "");
     return renderTemporaryAlumniLitter(litter, waiting, notices);
-  }).join("");
+  };
+
+  const renderedLitters = [];
+  litterNumbers.forEach(litter => {
+    if (pairFourthAndFifth && litter === 4) return;
+    if (pairFourthAndFifth && litter === 5) {
+      renderedLitters.push(
+        '<div class="alumni-litter-pair" aria-label="Fourth and fifth foster litters">' +
+          renderLitterSection(5) +
+          renderLitterSection(4) +
+        '</div>'
+      );
+      return;
+    }
+    renderedLitters.push(renderLitterSection(litter));
+  });
+  container.innerHTML = renderedLitters.join("");
 
   const alignHashTarget = () => {
     if (!window.location.hash) return;
