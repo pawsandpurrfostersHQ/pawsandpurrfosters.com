@@ -6,6 +6,148 @@ const alumniRoot = typeof window !== "undefined" ? window : globalThis;
 
 alumniRoot.PAWS_FOSTER_ALUMNI = [
   {
+    "id": "raymond",
+    "bio": "Meet Raymond! He is a very affectionate, playful boy who absolutely loves being around people. Raymond loves being petted and has the loudest purrs when he’s getting attention, and he’s always happy to play and spend time with his people. He doesn’t mind being picked up and cuddled, and he’ll often seek you out just to be near you. He’s always happy to see you and will greet you with the sweetest little chirp or meow.\n\nRaymond was previously adopted and has since returned to foster care because he was no longer the right fit for his previous home. He is an incredibly affectionate, people-loving boy who is more than ready to give someone all the love and attention he has to offer. He may need a little time to settle into a new environment, but once he does, he’ll be eager to shower his person with affection. He is truly such a special boy, and someone is going to be very lucky to have him. ",
+    "name": "Raymond",
+    "image": "assets/kittens/raymond-alumni-1795994230665-1.jpg",
+    "gender": "Male",
+    "photos": [
+      "assets/kittens/raymond-1793504031906-6.jpg",
+      "assets/kittens/raymond-1795720729541-7.jpg",
+      "assets/kittens/raymond-1795047984518-8.jpg",
+      "assets/kittens/raymond-1795720729507-7.jpg",
+      "assets/kittens/raymond-main.png",
+      "assets/kittens/raymond-photo-2.png",
+      "assets/kittens/raymond-photo-3.png",
+      "assets/kittens/raymond-photo-4.png",
+      "assets/kittens/raymond-1793504031917-6.jpg"
+    ],
+    "status": "Adopted",
+    "pairing": {
+      "type": "bonded",
+      "kittenId": "wally"
+    },
+    "birthday": "2026-02-09",
+    "videoUrl": "",
+    "idealHome": "Raymond would do best in a patient, understanding home that gives him a little time to settle into a new environment. He may need a little time to adjust to other cats, but slow, positive introductions help him feel comfortable, and once he does, he really enjoys their company. He could also do well with older or younger children, although he has limited experience with young children. Most of all, Raymond is ready to find a family who will appreciate just how sweet, affectionate, and loving he is. ",
+    "profileUrl": "kittens/profile-template.html?id=raymond",
+    "returnedAt": null,
+    "alumniImage": "assets/kittens/raymond-alumni-1795994230665-1.jpg",
+    "companionId": "wally",
+    "description": "A gentle, social kitten who loves people and turns every room into a new adventure.",
+    "whereToMeet": "",
+    "adoptionDate": "2026-11-29",
+    "fosterLitter": 10,
+    "litterNumber": 10,
+    "petfinderUrl": "https://www.petfinder.com/cat/raymond-eaad2ec5-2d15-41d5-9967-5abc10225e8d/ca/oakley/no-paws-left-behind-kitty-rescue-ca3018/details/",
+    "profileImage": "assets/kittens/raymond-1795720729541-7.jpg",
+    "secondChance": true,
+    "compatibility": {
+      "cats": "Yes — prefers to be the only cat, but can be okay with other cats with proper introduction",
+      "dogs": "No",
+      "olderChildren": "Yes",
+      "youngerChildren": "No"
+    },
+    "pairingPhotos": [
+      "assets/kittens/wally-pair-1795036559822-4.jpg",
+      "assets/kittens/wally-pair-1795036559846-4.jpg"
+    ],
+    "adoptionStatus": "Adopted",
+    "adoptionHistory": [],
+    "healthChecklist": [
+      "Neutered",
+      "Fully vaccinated",
+      "Dewormed",
+      "Flea treated",
+      "Microchipped",
+      "Fostered and socialized"
+    ],
+    "eventInformation": "",
+    "personalityTraits": [
+      "Affectionate",
+      "Playful",
+      "People-loving",
+      "Sweet",
+      "Cuddly",
+      "Social"
+    ],
+    "pairingDescription": "Raymond and Wally are foster brothers who have been together since they were 10 weeks old and bonded almost right away. As a bonded pair, they are deeply attached and count on each other to feel confident and comfortable; they do just about everything together. They should not be separated and need to be adopted as a pair.",
+    "adoptionRequirements": [],
+    "returnDisclaimerText": "Raymond was recently returned to foster care and may need a few weeks to a month to settle back into a familiar routine. We are giving Raymond time, patience, and support as they adjust. Please check back for updates.",
+    "returnDisclaimerEnabled": false
+  },
+  {
+    "id": "wally",
+    "bio": "Meet Wally! Wally is a timid boy who may need a little time to adjust, but with patience, you’ll get to see what a truly sweet kitten he is. He loves getting pets and will rub against your legs when he wants some attention. When he is especially happy, he may even flop right over! Wally loves to play, purr, and spend time with his people. Once he knows you, he really enjoys being near you and soaking up all the love he can get.\n\nWally was previously adopted and has since returned to foster care because he was no longer the right fit for his previous home. He is a very sweet, affectionate boy with so much love to give. He just needs someone willing to give him a little extra time and patience to feel comfortable and settle in at his own pace. Once he feels safe, his loving personality truly begins to blossom. And trust me, he is absolutely worth it! ",
+    "name": "Wally",
+    "image": "assets/kittens/wally-alumni-1795994230696-2.jpg",
+    "gender": "Male",
+    "photos": [
+      "assets/kittens/wally-1793504031889-4.jpg",
+      "assets/kittens/wally-1793504213675-1.jpg",
+      "assets/kittens/wally-1795720729490-5.jpg",
+      "assets/kittens/wally-1795047984498-7.jpg",
+      "assets/kittens/wally-1795720729455-5.jpg",
+      "assets/kittens/wally-main.png",
+      "assets/kittens/wally-photo-2.png",
+      "assets/kittens/wally-photo-3.png",
+      "assets/kittens/wally-photo-4.png"
+    ],
+    "status": "Adopted",
+    "pairing": {
+      "type": "bonded",
+      "kittenId": "raymond"
+    },
+    "birthday": "2026-02-16",
+    "videoUrl": "",
+    "idealHome": "Wally would do best in a patient, understanding home that gives him a little time to settle into a new environment and feel comfortable. He warms up fairly quickly, and his affectionate personality shines through once he does. He can do well with other cats with slow, proper introductions. He may also be a good fit for a home with older or younger children, although he has not had direct experience with young children. Most of all, Wally would love a family who enjoys having a sweet, affectionate companion. ",
+    "profileUrl": "kittens/profile-template.html?id=wally",
+    "returnedAt": null,
+    "alumniImage": "assets/kittens/wally-alumni-1795994230696-2.jpg",
+    "companionId": "raymond",
+    "description": "A curious kitten who enjoys exploring, playing, and making himself part of the family.",
+    "whereToMeet": "",
+    "adoptionDate": "2026-11-29",
+    "fosterLitter": 10,
+    "litterNumber": 10,
+    "petfinderUrl": "https://www.petfinder.com/cat/wally-064a5676-3e7c-430d-a699-37ba466c2400/ca/oakley/no-paws-left-behind-kitty-rescue-ca3018/details/",
+    "profileImage": "assets/kittens/wally-1795720729490-5.jpg",
+    "secondChance": true,
+    "compatibility": {
+      "cats": "Yes — prefers to be the only cat, but can be okay with other cats with proper introduction",
+      "dogs": "No",
+      "olderChildren": "Yes",
+      "youngerChildren": "No"
+    },
+    "pairingPhotos": [
+      "assets/kittens/wally-pair-1795036559822-4.jpg",
+      "assets/kittens/wally-pair-1795036559846-4.jpg"
+    ],
+    "adoptionStatus": "Adopted",
+    "adoptionHistory": [],
+    "healthChecklist": [
+      "Neutered",
+      "Fully vaccinated",
+      "Dewormed",
+      "Flea treated",
+      "Microchipped",
+      "Fostered and socialized"
+    ],
+    "eventInformation": "",
+    "personalityTraits": [
+      "Timid at first",
+      "Sweet",
+      "Affectionate",
+      "Playful",
+      "People-loving",
+      "Cuddly"
+    ],
+    "pairingDescription": "Wally and Raymond have been together since they were about 10 weeks old and have formed an incredibly strong bond. Raymond helps Wally feel confident and comfortable, while Wally is happiest when his brother is nearby. They play together, nap together, and look to each other for comfort, so they need to find a home together.",
+    "adoptionRequirements": [],
+    "returnDisclaimerText": "Wally was recently returned to foster care and may need a few weeks to a month to settle back into a familiar routine. We are giving Wally time, patience, and support as they adjust. Please check back for updates.",
+    "returnDisclaimerEnabled": false
+  },
+  {
     "id": "claudia",
     "bio": "Meet Claudia! Claudia is a sweet, playful girl who loves being around people. She’ll happily come up to greet you, rub against your legs, and even meow for your attention when she wants to be picked up. She doesn’t mind being held and absolutely adores ear rubs, often responding with the loudest purrs! She’s full of energy, loves chasing toys and wrestling with her siblings, and never wants to miss out on the fun. When playtime is over, Claudia is just as happy soaking up affection and settling in right beside you. She’s a loving, people-oriented kitten with a big personality and plenty of affection to give!",
     "name": "Claudia",
