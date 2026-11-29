@@ -291,7 +291,7 @@ function renderFosterAlumni(kittenList, today = new Date()) {
     const legacy=waiting.find(k=>k.alumniNotice)?.alumniNotice;
     const notices=configured.length?configured:(legacy?[{...legacy,enabled:legacy.enabled!==false,kittenIds:waiting.map(k=>String(k.id))}]:[{enabled:true,kittenIds:waiting.map(k=>String(k.id))}]);
     const noticeMarkup=waiting.length?notices.map(n=>renderTemporaryAlumniCard(litter,waiting,n)).join(""):"";
-    if (kittens.length) return renderAlumniLitter(litter, kittens, alumniIds, today, pairFourthAndFifth, noticeMarkup, kittens[kittens.length - 1]?.id || "");
+    if (kittens.length) return renderAlumniLitter(litter, kittens, alumniIds, today, pairFourthAndFifth && (litter === 4 || litter === 5), noticeMarkup, kittens[kittens.length - 1]?.id || "");
     return renderTemporaryAlumniLitter(litter, waiting, notices);
   };
 
