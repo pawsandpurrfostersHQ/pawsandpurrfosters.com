@@ -12,14 +12,14 @@ alumniRoot.PAWS_FOSTER_ALUMNI = [
     "image": "assets/kittens/raymond-alumni-1795994230665-1.jpg",
     "gender": "Male",
     "photos": [
-      "assets/kittens/raymond-1793504031906-6.jpg",
+      "assets/kittens/raymond-photo-2.png",
       "assets/kittens/raymond-1795720729541-7.jpg",
       "assets/kittens/raymond-1795047984518-8.jpg",
       "assets/kittens/raymond-1795720729507-7.jpg",
       "assets/kittens/raymond-main.png",
-      "assets/kittens/raymond-photo-2.png",
       "assets/kittens/raymond-photo-3.png",
       "assets/kittens/raymond-photo-4.png",
+      "assets/kittens/raymond-1793504031906-6.jpg",
       "assets/kittens/raymond-1793504031917-6.jpg"
     ],
     "status": "Adopted",
@@ -83,15 +83,15 @@ alumniRoot.PAWS_FOSTER_ALUMNI = [
     "image": "assets/kittens/wally-alumni-1795994230696-2.jpg",
     "gender": "Male",
     "photos": [
-      "assets/kittens/wally-1793504031889-4.jpg",
-      "assets/kittens/wally-1793504213675-1.jpg",
+      "assets/kittens/wally-photo-2.png",
       "assets/kittens/wally-1795720729490-5.jpg",
       "assets/kittens/wally-1795047984498-7.jpg",
       "assets/kittens/wally-1795720729455-5.jpg",
       "assets/kittens/wally-main.png",
-      "assets/kittens/wally-photo-2.png",
+      "assets/kittens/wally-photo-4.png",
       "assets/kittens/wally-photo-3.png",
-      "assets/kittens/wally-photo-4.png"
+      "assets/kittens/wally-1793504213675-1.jpg",
+      "assets/kittens/wally-1793504031889-4.jpg"
     ],
     "status": "Adopted",
     "pairing": {
