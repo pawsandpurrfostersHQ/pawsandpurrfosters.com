@@ -368,10 +368,10 @@ alumniRoot.PAWS_FOSTER_ALUMNI = [
     "image": "assets/kittens/alumni-edgar.png",
     "gender": "Male",
     "photos": [
-      "assets/kittens/edgar-alumni-1796251459336-1.jpg",
-      "assets/kittens/edgar-alumni-1796251459240-1.jpg",
-      "assets/kittens/edgar-alumni-1796251459262-1.jpg",
-      "assets/kittens/edgar-alumni-1796251459342-3.jpg"
+      "assets/kittens/edgar-alumni-1796251469812-1.jpg",
+      "assets/kittens/edgar-alumni-1796251469706-1.jpg",
+      "assets/kittens/edgar-alumni-1796251469729-1.jpg",
+      "assets/kittens/edgar-alumni-1796251469819-3.jpg"
     ],
     "status": "Adopted",
     "birthday": "2025-09-24",
