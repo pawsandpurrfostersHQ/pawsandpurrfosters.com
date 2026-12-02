@@ -367,13 +367,19 @@ alumniRoot.PAWS_FOSTER_ALUMNI = [
     "name": "Edgar",
     "image": "assets/kittens/alumni-edgar.png",
     "gender": "Male",
-    "photos": [],
+    "photos": [
+      "assets/kittens/edgar-alumni-1796251459336-1.jpg",
+      "assets/kittens/edgar-alumni-1796251459240-1.jpg",
+      "assets/kittens/edgar-alumni-1796251459262-1.jpg",
+      "assets/kittens/edgar-alumni-1796251459342-3.jpg"
+    ],
     "status": "Adopted",
     "birthday": "2025-09-24",
     "companionId": "franklin",
     "adoptionDate": "2026-03-15",
     "fosterLitter": 9,
-    "pairingPhotos": []
+    "pairingPhotos": [],
+    "alumniImage": "assets/kittens/alumni-edgar.png"
   },
   {
     "id": "sabrina",
