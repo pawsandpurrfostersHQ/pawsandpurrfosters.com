@@ -74,8 +74,8 @@ alumniRoot.PAWS_FOSTER_ALUMNI = [
     "pairingDescription": "Raymond and Wally are foster brothers who have been together since they were 10 weeks old and bonded almost right away. As a bonded pair, they are deeply attached and count on each other to feel confident and comfortable; they do just about everything together. They should not be separated and need to be adopted as a pair.",
     "adoptionRequirements": [],
     "returnDisclaimerText": "Raymond was recently returned to foster care and may need a few weeks to a month to settle back into a familiar routine. We are giving Raymond time, patience, and support as they adjust. Please check back for updates.",
-    "returnDisclaimerEnabled": false,
-    "graduationDescription": "These two sweethearts are as people-oriented as they come! They absolutely adore people and have so much love and sweetness to give. Their gentle, affectionate personalities make them so special, and I know they’ll share every bit of that love with their new family. I couldn’t be more proud of these two! "
+    "graduationDescription": "These two sweethearts are as people-oriented as they come! They absolutely adore people and have so much love and sweetness to give. Their gentle, affectionate personalities make them so special, and I know they’ll share every bit of that love with their new family. I couldn’t be more proud of these two! ",
+    "returnDisclaimerEnabled": false
   },
   {
     "id": "wally",
@@ -146,8 +146,8 @@ alumniRoot.PAWS_FOSTER_ALUMNI = [
     "pairingDescription": "Wally and Raymond have been together since they were about 10 weeks old and have formed an incredibly strong bond. Raymond helps Wally feel confident and comfortable, while Wally is happiest when his brother is nearby. They play together, nap together, and look to each other for comfort, so they need to find a home together.",
     "adoptionRequirements": [],
     "returnDisclaimerText": "Wally was recently returned to foster care and may need a few weeks to a month to settle back into a familiar routine. We are giving Wally time, patience, and support as they adjust. Please check back for updates.",
-    "returnDisclaimerEnabled": false,
-    "graduationDescription": "These two sweethearts are as people-oriented as they come! They absolutely adore people and have so much love and sweetness to give. Their gentle, affectionate personalities make them so special, and I know they’ll share every bit of that love with their new family. I couldn’t be more proud of these two! "
+    "graduationDescription": "These two sweethearts are as people-oriented as they come! They absolutely adore people and have so much love and sweetness to give. Their gentle, affectionate personalities make them so special, and I know they’ll share every bit of that love with their new family. I couldn’t be more proud of these two! ",
+    "returnDisclaimerEnabled": false
   },
   {
     "id": "claudia",
