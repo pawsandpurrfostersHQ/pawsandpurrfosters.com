@@ -371,24 +371,30 @@ alumniRoot.PAWS_FOSTER_ALUMNI = [
       "assets/kittens/edgar-alumni-1796251469812-1.jpg",
       "assets/kittens/edgar-alumni-1796251469706-1.jpg",
       "assets/kittens/edgar-alumni-1796251469729-1.jpg",
-      "assets/kittens/edgar-alumni-1796251469819-3.jpg"
+      "assets/kittens/edgar-alumni-1796251469819-3.jpg",
+      "assets/kittens/edgar-alumni-1796267319619-1.jpg"
     ],
     "status": "Adopted",
     "birthday": "2025-09-24",
+    "alumniImage": "assets/kittens/alumni-edgar.png",
     "companionId": "franklin",
     "adoptionDate": "2026-03-15",
     "fosterLitter": 9,
-    "pairingPhotos": [],
-    "alumniImage": "assets/kittens/alumni-edgar.png"
+    "pairingPhotos": []
   },
   {
     "id": "sabrina",
     "name": "Sabrina",
     "image": "assets/kittens/alumni-sabrina.png",
     "gender": "Female",
-    "photos": [],
+    "photos": [
+      "assets/kittens/sabrina-alumni-1796267319637-2.jpg",
+      "assets/kittens/sabrina-alumni-1796267319678-3.jpg",
+      "assets/kittens/sabrina-alumni-1796267319703-4.jpg"
+    ],
     "status": "Adopted",
     "birthday": "2025-09-24",
+    "alumniImage": "assets/kittens/alumni-sabrina.png",
     "companionId": "victoria",
     "adoptionDate": "2025-12-22",
     "fosterLitter": 9,
@@ -399,9 +405,14 @@ alumniRoot.PAWS_FOSTER_ALUMNI = [
     "name": "Victoria",
     "image": "assets/kittens/alumni-victoria.png",
     "gender": "Female",
-    "photos": [],
+    "photos": [
+      "assets/kittens/victoria-alumni-1796267319712-5.jpg",
+      "assets/kittens/victoria-alumni-1796267319736-6.jpg",
+      "assets/kittens/victoria-alumni-1796267319769-7.jpg"
+    ],
     "status": "Adopted",
     "birthday": "2025-09-24",
+    "alumniImage": "assets/kittens/alumni-victoria.png",
     "companionId": "sabrina",
     "adoptionDate": "2025-12-22",
     "fosterLitter": 9,
