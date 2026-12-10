@@ -18,13 +18,13 @@ window.PAWS_EVENT_DATA = {
     "attendingKittens": []
   },
   "featuredEvent": {
-    "date": "Sunday, November 29, 2026",
+    "date": "Saturday, December 12, 2026",
     "time": "11 a.m. – 3 p.m.",
     "title": "Kitten Adoption Event",
     "active": true,
     "status": "upcoming",
     "address": "5879 Lone Tree Way, Antioch, CA 94531",
-    "dateISO": "2026-11-29",
+    "dateISO": "2026-12-12",
     "endTime": "15:00",
     "mapsUrl": "https://maps.app.goo.gl/bDa3qbVxZ8EPSCqG6",
     "location": "Antioch PetSmart",
