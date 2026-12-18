@@ -6231,3 +6231,12 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
  .button,.carousel-button,.nav a,.social-buttons a,.kitten-card,.status-guide,.event-card,.home-event-feature,.home-special-event,.kitten-card .card-photo-wrap img{transition:none!important}
  .kitten-moment-badge--seasonal{animation:none;opacity:1}
 }
+
+/* A small rotating-in-spirit foster update, sourced from existing kitten moments. */
+.home-foster-update{padding-top:10px;padding-bottom:10px}
+.home-foster-update__inner{max-width:900px;margin:0 auto;padding:clamp(22px,4vw,34px);border:1px solid #e2e7dc;border-radius:22px;background:linear-gradient(120deg,#f7f9f4,#fbf9fc);text-align:center}
+.home-foster-update__inner h2{margin:7px 0 9px;font:600 clamp(23px,3vw,31px)/1.2 Georgia,serif;color:var(--ink)}
+.home-foster-update__inner>p:not(.eyebrow){max-width:650px;margin:0 auto 12px;color:var(--muted)}
+.home-foster-update__inner .eyebrow{margin:0}
+.home-foster-update__inner .text-link{font-weight:750}
+@media(prefers-reduced-motion:reduce){.kitten-moment-badge--seasonal{animation:none;opacity:1}}
