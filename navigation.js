@@ -59,3 +59,23 @@ if (nav && !document.querySelector('script[data-paws-question-helper]')) {
     }
   }
 }
+
+// Gentle, accessible motion shared across public pages.
+(() => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) return;
+  const targets = document.querySelectorAll("main section, .page-intro, .all-litters__group, .event-card, .contact-card, .about-grid");
+  targets.forEach((item, index) => {
+    if (item.closest(".hero") || item.classList.contains("hero")) return;
+    item.classList.add("paws-reveal");
+    item.style.setProperty("--paws-reveal-delay", Math.min(index % 4, 3) * 65 + "ms");
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" });
+  targets.forEach(item => { if (item.classList.contains("paws-reveal")) observer.observe(item); });
+})();
