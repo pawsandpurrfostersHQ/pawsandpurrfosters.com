@@ -80,8 +80,7 @@ function renderKittenCard(kitten) {
   const profileUrl = kitten.profileUrl
     ? `${kitten.profileUrl}${kitten.profileUrl.includes("?") ? "&" : "?"}from=current&back=${encodeURIComponent(window.location.href)}`
     : "";
-  const moments = window.PAWS_KITTEN_MOMENTS?.getBadges(kitten) || [];
-  const momentMarkup = moments.length ? `<div class="kitten-moment-badges" aria-label="Kitten updates">${moments.map(moment => `<span class="kitten-moment-badge kitten-moment-badge--${escapeHTML(moment.type)}${moment.type==="seasonal"?" kitten-moment-badge--seasonal":""}">${escapeHTML(moment.label)}</span>`).join("")}</div>` : "";
+  const momentMarkup = window.PAWS_KITTEN_MOMENTS?.renderBadges(kitten) || "";
   const journey = window.PAWS_KITTEN_MOMENTS?.getJourney(kitten) || {value:34,label:"Growing & learning"};
   return `<article class="kitten-card" data-kitten-id="${escapeHTML(kitten.id)}"${profileUrl ? ` data-profile-url="${escapeHTML(profileUrl)}" role="link" tabindex="0" aria-label="Meet ${escapeHTML(kitten.name)}"` : ""}>
     <div class="card-photo-wrap">${photo}${momentMarkup}</div>
@@ -126,7 +125,9 @@ d+(?:st|nd|rd|th))/, '<span class="all-litters__number">$1</span>');
     `;
   }).join("");
 
-  window.PAWS_KITTEN_MOMENTS?.attachBadgeDismissal(container);\n\n  const targetId = typeof window !== "undefined" ? decodeURIComponent(window.location.hash.slice(1)) : "";
+  window.PAWS_KITTEN_MOMENTS?.attachBadgeDismissal(container);\n\n  window.PAWS_KITTEN_MOMENTS?.attachBadgeDismissal(container);
+
+  const targetId = typeof window !== "undefined" ? decodeURIComponent(window.location.hash.slice(1)) : "";
   const targetMatch = targetId.match(/^litter-(\d+)(?:--(.+))?$/);
   if (targetMatch) {
     const target = document.getElementById("litter-" + targetMatch[1]);
