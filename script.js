@@ -255,8 +255,7 @@ function renderKittenCards() {
     const status = kitten.adoptionStatus || kitten.status || "Available";
     const returnedStatusClass = status === "Returned — Available" ? " status-returned" : "";
     const description = kitten.description || window.PAWS_KITTEN_CARD_DESCRIPTIONS?.[kitten.id];
-    const moments = window.PAWS_KITTEN_MOMENTS?.getBadges(kitten) || [];
-    const momentMarkup = moments.length ? `<div class="kitten-moment-badges" aria-label="Kitten updates">${moments.map(moment => `<span class="kitten-moment-badge kitten-moment-badge--${escapeHTML(moment.type)}">${escapeHTML(moment.label)}</span>`).join("")}</div>` : "";
+    const momentMarkup = window.PAWS_KITTEN_MOMENTS?.renderBadges(kitten) || "";
     return `<article class="kitten-card"${profileUrl ? ` data-profile-url="${escapeHTML(profileUrl)}" role="link" tabindex="0" aria-label="Meet ${escapeHTML(kitten.name)}"` : ""}>
       <div class="card-photo-wrap">${photo}${momentMarkup}</div>
       <div class="card-content">
@@ -270,6 +269,7 @@ function renderKittenCards() {
 
   window.PAWS_KITTEN_MOMENTS?.attachBadgeDismissal(track);
   renderHomeFosterUpdate();
+  window.PAWS_KITTEN_MOMENTS?.attachBadgeDismissal(track);
   track.querySelectorAll(".kitten-card[data-profile-url]").forEach(card => {
     const saveReturnPosition = () => {
       try {
