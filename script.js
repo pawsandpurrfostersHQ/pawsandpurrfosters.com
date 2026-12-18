@@ -210,34 +210,6 @@ function renderFosterPhotoCarousel() {
   }));
 }
 
-
-function renderHomeFosterUpdate() {
-  const intro = document.querySelector(".intro.section");
-  if (!intro || !Array.isArray(window.PAWS_KITTENS) || document.querySelector("#home-foster-update")) return;
-  const candidates = window.PAWS_KITTENS.map(kitten => {
-    const badge = (window.PAWS_KITTEN_MOMENTS?.getBadges(kitten) || []).find(item => item.type !== "seasonal");
-    return badge ? { kitten, badge } : null;
-  }).filter(Boolean);
-  if (!candidates.length) return;
-  const priority = {"newly-adoptable":0,"birthday":1,"growing":2,"custom":3,"new-photo":4};
-  candidates.sort((a,b)=>(priority[a.badge.type]??9)-(priority[b.badge.type]??9));
-  const {kitten,badge}=candidates[0];
-  const messages={
-    "newly-adoptable": kitten.name+" is newly available for adoption!",
-    "birthday": kitten.name+" just reached a birthday milestone!",
-    "growing": kitten.name+" is getting closer to being adoption-ready!",
-    "new-photo": "New photos just arrived for "+kitten.name+"!",
-    "custom": kitten.name+" has a special foster-care update!"
-  };
-  const section=document.createElement("section");
-  section.id="home-foster-update";
-  section.className="home-foster-update section";
-  section.setAttribute("aria-label","A little foster update");
-  const link=kitten.profileUrl||"all-kittens/";
-  section.innerHTML='<div class="home-foster-update__inner"><p class="eyebrow">A little foster update</p><h2>'+messages[badge.type]+'</h2><p>A little moment from '+kitten.name+"'s foster journey. Follow along and see what chapter comes next.</p><a class=\"text-link\" href="'+link+'">See '+kitten.name+"'s journey →</a></div>";
-  intro.insertAdjacentElement("afterend",section);
-}
-
 function renderKittenCards() {
   const track = document.querySelector("#kitten-track");
   if (!track || !Array.isArray(window.PAWS_KITTENS)) return;
@@ -255,7 +227,8 @@ function renderKittenCards() {
     const status = kitten.adoptionStatus || kitten.status || "Available";
     const returnedStatusClass = status === "Returned — Available" ? " status-returned" : "";
     const description = kitten.description || window.PAWS_KITTEN_CARD_DESCRIPTIONS?.[kitten.id];
-    const momentMarkup = window.PAWS_KITTEN_MOMENTS?.renderBadges(kitten) || "";
+    const moments = window.PAWS_KITTEN_MOMENTS?.getBadges(kitten) || [];
+    const momentMarkup = moments.length ? `<div class="kitten-moment-badges" aria-label="Kitten updates">${moments.map(moment => `<span class="kitten-moment-badge kitten-moment-badge--${escapeHTML(moment.type)}">${escapeHTML(moment.label)}</span>`).join("")}</div>` : "";
     return `<article class="kitten-card"${profileUrl ? ` data-profile-url="${escapeHTML(profileUrl)}" role="link" tabindex="0" aria-label="Meet ${escapeHTML(kitten.name)}"` : ""}>
       <div class="card-photo-wrap">${photo}${momentMarkup}</div>
       <div class="card-content">
@@ -267,9 +240,6 @@ function renderKittenCards() {
     </article>`;
   }).join("");
 
-  window.PAWS_KITTEN_MOMENTS?.attachBadgeDismissal(track);
-  renderHomeFosterUpdate();
-  window.PAWS_KITTEN_MOMENTS?.attachBadgeDismissal(track);
   track.querySelectorAll(".kitten-card[data-profile-url]").forEach(card => {
     const saveReturnPosition = () => {
       try {
@@ -473,14 +443,9 @@ function renderEvents() {
           return;
         }
         const remaining = startAt.getTime() - Date.now();
-        const today = new Date();
-        const eventDay = new Date(startAt.getFullYear(), startAt.getMonth(), startAt.getDate());
-        const todayDay = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-        const calendarDays = Math.round((eventDay - todayDay) / 86400000);
-        if (calendarDays === 1) {
-          countdown.textContent = "Happening tomorrow!";
-        } else if (calendarDays > 1) {
-          countdown.textContent = `Coming in ${calendarDays} days!`;
+        if (remaining > 86400000) {
+          const days = Math.ceil(remaining / 86400000);
+          countdown.textContent = days === 1 ? "Coming tomorrow!" : `Coming in ${days} days!`;
         } else if (remaining >= 3600000) {
           const hours = Math.floor(remaining / 3600000);
           countdown.textContent = `Happening in ${hours} ${hours === 1 ? "hour" : "hours"}!`;
