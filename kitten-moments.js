@@ -18,5 +18,25 @@ function getJourney(k){const s=k.adoptionStatus||k.status||"Coming Soon";if(s===
 function getBadges(k){const now=new Date(),out=[],photos=[...(Array.isArray(k.photos)?k.photos:[]),k.image].filter(Boolean),latest=photos.map(photoDate).filter(Boolean).sort((a,b)=>b-a)[0];if(latest&&recent(latest))out.push({label:"New Photo",type:"new-photo"});const status=k.adoptionStatus||k.status||"",sd=parseDay(k.statusChangedAt);if(sd&&recent(sd)){if(status==="Almost Available"&&k.statusFrom==="Coming Soon")out.push({label:"I'm Growing Up!",type:"growing"});else if(status==="Available"&&["Coming Soon","Almost Available"].includes(k.statusFrom))out.push({label:"Newly Adoptable",type:"newly-adoptable"})}const birthday=parseDay(k.birthday);if(birthday&&birthday<=now){const age=monthAge(birthday,now);if(age>=1&&age<=12&&recent(addMonths(birthday,age)))out.push({label:"Just Turned "+age+(age===1?" Month!":" Months!"),type:"birthday"})}const customDate=parseDay(k.momentUpdatedAt),until=parseDay(k.momentUntil);if(String(k.momentText||"").trim()&&((until&&dayNumber(until)>=dayNumber(now))||(customDate&&recent(customDate))))out.push({label:String(k.momentText).trim(),type:"custom"});
 if(birthday){const y=now.getFullYear(),prior=y-1,holidays=[{date:christmas(y),prior:christmas(prior),label:"Celebrating My First Christmas!",week:true},{date:thanksgiving(y),prior:thanksgiving(prior),label:"Celebrating My First Thanksgiving!",week:true},{date:halloween(y),prior:halloween(prior),label:"Celebrating My First Halloween!",week:true},{date:newYear(y),prior:newYear(prior),label:"Celebrating My First New Year!",week:false},{date:easter(y),prior:easter(prior),label:"Celebrating My First Easter!",week:false}];for(const h of holidays){const inWindow=h.week?holidayWeek(now,h.date):dayNumber(now)===dayNumber(h.date);if(inWindow&&birthday>h.prior&&birthday<=h.date){out.push({label:h.label,type:"seasonal"});break}}}
 return out.slice(0,3)}
-window.PAWS_KITTEN_MOMENTS={getBadges,getJourney};
+function renderBadges(k){
+ const badges=getBadges(k),visible=[];
+ for(const badge of badges){
+  if(badge.type==="seasonal"){
+   const key="paws-seasonal-seen-"+String(k.id||k.name)+"-"+badge.label;
+   try{if(sessionStorage.getItem(key))continue;sessionStorage.setItem(key,"1")}catch(_){}
+  }
+  visible.push(badge);
+ }
+ if(!visible.length)return "";
+ return '<div class="kitten-moment-badges" aria-label="Kitten updates">'+visible.map(b=>'<span class="kitten-moment-badge kitten-moment-badge--'+String(b.type).replace(/[^a-z-]/g,"")+(b.type==="seasonal"?' kitten-moment-badge--seasonal':'')+'"'+(b.type==="seasonal"?' data-seasonal-badge="true"':'')+'>'+String(b.label).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))+'</span>').join("")+'</div>';
+}
+function attachBadgeDismissal(root=document){
+ root.querySelectorAll("[data-seasonal-badge]").forEach(node=>{
+  if(node.dataset.dismissBound)return;node.dataset.dismissBound="true";
+  const remove=()=>{node.remove();const wrap=node.parentElement;if(wrap&&!wrap.children.length)wrap.remove()};
+  node.addEventListener("animationend",remove,{once:true});
+  window.setTimeout(remove,7200);
+ });
+}
+window.PAWS_KITTEN_MOMENTS={getBadges,getJourney,renderBadges,attachBadgeDismissal};
 })();
