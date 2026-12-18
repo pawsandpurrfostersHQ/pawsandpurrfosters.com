@@ -227,8 +227,10 @@ function renderKittenCards() {
     const status = kitten.adoptionStatus || kitten.status || "Available";
     const returnedStatusClass = status === "Returned — Available" ? " status-returned" : "";
     const description = kitten.description || window.PAWS_KITTEN_CARD_DESCRIPTIONS?.[kitten.id];
+    const moments = window.PAWS_KITTEN_MOMENTS?.getBadges(kitten) || [];
+    const momentMarkup = moments.length ? `<div class="kitten-moment-badges" aria-label="Kitten updates">${moments.map(moment => `<span class="kitten-moment-badge kitten-moment-badge--${escapeHTML(moment.type)}">${escapeHTML(moment.label)}</span>`).join("")}</div>` : "";
     return `<article class="kitten-card"${profileUrl ? ` data-profile-url="${escapeHTML(profileUrl)}" role="link" tabindex="0" aria-label="Meet ${escapeHTML(kitten.name)}"` : ""}>
-      <div class="card-photo-wrap">${photo}</div>
+      <div class="card-photo-wrap">${photo}${momentMarkup}</div>
       <div class="card-content">
         <div class="status${returnedStatusClass}">${escapeHTML(status)}</div>
         <h3>${escapeHTML(kitten.name)}</h3>
