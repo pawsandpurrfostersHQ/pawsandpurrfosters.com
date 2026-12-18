@@ -210,6 +210,34 @@ function renderFosterPhotoCarousel() {
   }));
 }
 
+
+function renderHomeFosterUpdate() {
+  const intro = document.querySelector(".intro.section");
+  if (!intro || !Array.isArray(window.PAWS_KITTENS) || document.querySelector("#home-foster-update")) return;
+  const candidates = window.PAWS_KITTENS.map(kitten => {
+    const badge = (window.PAWS_KITTEN_MOMENTS?.getBadges(kitten) || []).find(item => item.type !== "seasonal");
+    return badge ? { kitten, badge } : null;
+  }).filter(Boolean);
+  if (!candidates.length) return;
+  const priority = {"newly-adoptable":0,"birthday":1,"growing":2,"custom":3,"new-photo":4};
+  candidates.sort((a,b)=>(priority[a.badge.type]??9)-(priority[b.badge.type]??9));
+  const {kitten,badge}=candidates[0];
+  const messages={
+    "newly-adoptable": kitten.name+" is newly available for adoption!",
+    "birthday": kitten.name+" just reached a birthday milestone!",
+    "growing": kitten.name+" is getting closer to being adoption-ready!",
+    "new-photo": "New photos just arrived for "+kitten.name+"!",
+    "custom": kitten.name+" has a special foster-care update!"
+  };
+  const section=document.createElement("section");
+  section.id="home-foster-update";
+  section.className="home-foster-update section";
+  section.setAttribute("aria-label","A little foster update");
+  const link=kitten.profileUrl||"all-kittens/";
+  section.innerHTML='<div class="home-foster-update__inner"><p class="eyebrow">A little foster update</p><h2>'+messages[badge.type]+'</h2><p>A little moment from '+kitten.name+"'s foster journey. Follow along and see what chapter comes next.</p><a class=\"text-link\" href="'+link+'">See '+kitten.name+"'s journey →</a></div>";
+  intro.insertAdjacentElement("afterend",section);
+}
+
 function renderKittenCards() {
   const track = document.querySelector("#kitten-track");
   if (!track || !Array.isArray(window.PAWS_KITTENS)) return;
@@ -240,6 +268,8 @@ function renderKittenCards() {
     </article>`;
   }).join("");
 
+  window.PAWS_KITTEN_MOMENTS?.attachBadgeDismissal(track);
+  renderHomeFosterUpdate();
   track.querySelectorAll(".kitten-card[data-profile-url]").forEach(card => {
     const saveReturnPosition = () => {
       try {
