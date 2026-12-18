@@ -80,12 +80,19 @@ function renderKittenCard(kitten) {
   const profileUrl = kitten.profileUrl
     ? `${kitten.profileUrl}${kitten.profileUrl.includes("?") ? "&" : "?"}from=current&back=${encodeURIComponent(window.location.href)}`
     : "";
+  const moments = window.PAWS_KITTEN_MOMENTS?.getBadges(kitten) || [];
+  const momentMarkup = moments.length ? `<div class="kitten-moment-badges" aria-label="Kitten updates">${moments.map(moment => `<span class="kitten-moment-badge kitten-moment-badge--${escapeHTML(moment.type)}${moment.type==="seasonal"?" kitten-moment-badge--seasonal":""}">${escapeHTML(moment.label)}</span>`).join("")}</div>` : "";
+  const journey = window.PAWS_KITTEN_MOMENTS?.getJourney(kitten) || {value:34,label:"Growing & learning"};
   return `<article class="kitten-card" data-kitten-id="${escapeHTML(kitten.id)}"${profileUrl ? ` data-profile-url="${escapeHTML(profileUrl)}" role="link" tabindex="0" aria-label="Meet ${escapeHTML(kitten.name)}"` : ""}>
-    <div class="card-photo-wrap">${photo}</div>
+    <div class="card-photo-wrap">${photo}${momentMarkup}</div>
     <div class="card-content">
       <span class="status-badge ${statusClassName(status)}">${escapeHTML(status)}</span>
       <h3><span class="all-litters__name">${escapeHTML(kitten.name)}</span></h3>
       <p>${escapeHTML(shortBlurb(kitten))}</p>
+      <div class="kitten-journey" aria-label="Foster journey: ${escapeHTML(journey.label)}">
+        <div class="kitten-journey__heading"><span>Foster journey</span><strong>${escapeHTML(journey.label)}</strong></div>
+        <div class="kitten-journey__track" role="progressbar" aria-label="Foster journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${journey.value}"><span style="width:${journey.value}%"></span></div>
+      </div>
     </div>
   </article>`;
 }
