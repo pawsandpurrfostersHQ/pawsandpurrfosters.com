@@ -26,9 +26,10 @@ appRoot.PAWS_KITTENS = [
     "id": "diego",
     "bio": "Meet Diego! Diego is a super outgoing, playful kitten who spends his days running, jumping, wrestling, and climbing with his siblings. He loves carrying toys around in his mouth and proudly showing them off. He’s also quite vocal and loves chatting with his people, making sure he always has something to say! Diego is very social, loves attention, and always wants to be part of whatever is happening. Despite his playful energy, he’s also a big lap cat who loves settling in for cuddles. He also enjoys going on harness walks around pet stores and is always excited for the chance to explore!",
     "name": "Diego",
-    "image": "assets/kittens/diego-1795720729378-1.jpg",
+    "image": "assets/kittens/diego-1797636114410-1.jpg",
     "gender": "Male",
     "photos": [
+      "assets/kittens/diego-1797636114410-1.jpg",
       "assets/kittens/diego-1795720729378-1.jpg",
       "assets/kittens/diego-1795047984367-1.jpg",
       "assets/kittens/diego-1795720729328-1.jpg",
@@ -85,9 +86,10 @@ appRoot.PAWS_KITTENS = [
     "id": "valentina",
     "bio": "Meet Valentina! Valentina is a confident, playful kitten who loves exploring and being curious about everything around her. She’s not afraid of much and will happily walk right up to people asking for attention. She’s incredibly social and affectionate, often purring almost instantly when you pet her. Valentina is also quite the chatterbox and loves talking to her people, always having something to say! She truly is the best of both worlds, balancing her playful, adventurous side with plenty of affection. She also absolutely loves her harness and is a natural at walking around pet stores, always excited to explore new places!",
     "name": "Valentina",
-    "image": "assets/kittens/valentina-1795720729436-3.jpg",
+    "image": "assets/kittens/valentina-1797636114452-2.jpg",
     "gender": "Female",
     "photos": [
+      "assets/kittens/valentina-1797636114452-2.jpg",
       "assets/kittens/valentina-1795720729436-3.jpg",
       "assets/kittens/valentina-1795047984399-2.jpg",
       "assets/kittens/valentina-1795720729401-3.jpg",
@@ -144,9 +146,10 @@ appRoot.PAWS_KITTENS = [
     "id": "harvey",
     "bio": "Meet Harvey! Harvey is a very affectionate kitten who loves people and is happiest when he is being held or included in whatever is going on around him. He loves to play and enjoys just about every toy you can offer, but once he has worn himself out, he is happiest making biscuits on a soft blanket nearby. He is very food motivated and gets super excited for mealtimes.",
     "name": "Harvey",
-    "image": "assets/kittens/harvey-1795722335296-1.jpg",
+    "image": "assets/kittens/harvey-1797636114488-3.jpg",
     "gender": "Male",
     "photos": [
+      "assets/kittens/harvey-1797636114488-3.jpg",
       "assets/kittens/harvey-1795047984455-5.jpg",
       "assets/kittens/harvey-1795722335319-1.jpg",
       "assets/kittens/harvey-main.png",
@@ -174,7 +177,7 @@ appRoot.PAWS_KITTENS = [
       "cats": "Yes — with proper introduction",
       "dogs": "No",
       "olderChildren": "Yes",
-      "youngerChildren": "No"
+      "youngerChildren": "Yes"
     },
     "pairingPhotos": [
       "assets/kittens/harvey-pair-1795036559807-3.jpg"
@@ -204,9 +207,11 @@ appRoot.PAWS_KITTENS = [
     "id": "melody",
     "bio": "Meet Melody! Melody is a sweet, confident, and incredibly affectionate kitten who absolutely adores people—they are her whole world. She loves being involved in whatever you are doing, being held, and following her people around. Although she is smaller than her siblings, her tiny size does not hold her back in the slightest. She is fearless, playful, and always ready to join in the fun.",
     "name": "Melody",
-    "image": "assets/kittens/melody-1795722335368-3.jpg",
+    "image": "assets/kittens/melody-1797636114525-4.jpg",
     "gender": "Female",
     "photos": [
+      "assets/kittens/melody-1797636114525-4.jpg",
+      "assets/kittens/melody-1795722335368-3.jpg",
       "assets/kittens/melody-1795047984472-6.jpg",
       "assets/kittens/melody-1795722335337-3.jpg",
       "assets/kittens/melody-main.png",
@@ -214,8 +219,7 @@ appRoot.PAWS_KITTENS = [
       "assets/kittens/melody-photo-3.png",
       "assets/kittens/melody-photo-4.png",
       "assets/kittens/melody-photo-5.png",
-      "assets/kittens/melody-photo-6.png",
-      "assets/kittens/melody-1795722335368-3.jpg"
+      "assets/kittens/melody-photo-6.png"
     ],
     "status": "Available",
     "pairing": {
@@ -234,7 +238,7 @@ appRoot.PAWS_KITTENS = [
       "cats": "Yes — with proper introduction",
       "dogs": "No",
       "olderChildren": "Yes",
-      "youngerChildren": "No"
+      "youngerChildren": "Yes"
     },
     "pairingPhotos": [
       "assets/kittens/harvey-pair-1795036559807-3.jpg"
