@@ -6116,3 +6116,21 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
     padding: 22px 18px;
   }
 }
+
+
+/* Little foster moments and journey progress */
+.card-photo-wrap{position:relative}
+.kitten-moment-badges{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.kitten-moment-badge{display:inline-flex;align-items:center;max-width:100%;padding:6px 10px;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(255,255,255,.94);color:var(--purple-dark);box-shadow:0 3px 12px rgba(35,35,35,.10);font-size:10px;font-weight:800;line-height:1.25;letter-spacing:.025em;animation:kitten-badge-arrive .45s ease-out both}
+.kitten-moment-badge--new-photo,.kitten-moment-badge--newly-adoptable{background:#f0eaf7;color:#57456f}
+.kitten-moment-badge--growing{background:#e8eee4;color:#536b58}
+.kitten-moment-badge--birthday{background:#f7f0e2;color:#78613a}
+.kitten-moment-badge--seasonal{background:#fff;color:#536b58;animation:kitten-seasonal-away 9s ease-in-out forwards}
+.kitten-journey{display:grid;gap:8px;margin-top:18px}
+.kitten-journey__heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--muted);font-size:11px}
+.kitten-journey__heading strong{color:var(--purple-dark);font-size:11px;font-weight:700;text-align:right}
+.kitten-journey__track{height:7px;overflow:hidden;border-radius:999px;background:var(--sage-light)}
+.kitten-journey__track>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--sage),var(--purple));transition:width .65s ease}
+@keyframes kitten-badge-arrive{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes kitten-seasonal-away{0%,65%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.kitten-moment-badge,.kitten-moment-badge--seasonal{animation:none}.kitten-journey__track>span{transition:none}}
