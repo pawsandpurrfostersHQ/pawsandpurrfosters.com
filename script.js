@@ -443,9 +443,14 @@ function renderEvents() {
           return;
         }
         const remaining = startAt.getTime() - Date.now();
-        if (remaining > 86400000) {
-          const days = Math.ceil(remaining / 86400000);
-          countdown.textContent = days === 1 ? "Coming tomorrow!" : `Coming in ${days} days!`;
+        const today = new Date();
+        const eventDay = new Date(startAt.getFullYear(), startAt.getMonth(), startAt.getDate());
+        const todayDay = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const calendarDays = Math.round((eventDay - todayDay) / 86400000);
+        if (calendarDays === 1) {
+          countdown.textContent = "Happening tomorrow!";
+        } else if (calendarDays > 1) {
+          countdown.textContent = `Coming in ${calendarDays} days!`;
         } else if (remaining >= 3600000) {
           const hours = Math.floor(remaining / 3600000);
           countdown.textContent = `Happening in ${hours} ${hours === 1 ? "hour" : "hours"}!`;
