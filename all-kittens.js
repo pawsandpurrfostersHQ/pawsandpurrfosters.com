@@ -111,7 +111,7 @@ function renderAllKittens() {
 
   container.innerHTML = groups.map(({ litterNumber, kittens }) => {
     const heading = formatLitterHeading(litterNumber);
-    const headingMarkup = heading.replace(/^(  const momentMarkup = window.PAWS_KITTEN_MOMENTS?.renderBadges(kitten) || "";
+const headingMarkup = heading.replace(/^(\\d+(?:st|nd|rd|th))/, '<span class="all-litters__number">$1</span>');
 d+(?:st|nd|rd|th))/, '<span class="all-litters__number">$1</span>');
     return `
       <section class="all-litters__group" id="litter-${escapeHTML(litterNumber)}">
