@@ -27,32 +27,31 @@ if (nav) {
   }
 }
 
-// Add the dedicated About page to shared navigation on every page.
+// Build the shared, grouped navigation on every public page.
 if (nav) {
-  const homeLink = nav.querySelector('a[href="./"], a[href="../"]');
-  if (homeLink && !nav.querySelector('a[href$="about/"]')) {
-    const aboutLink = document.createElement("a");
-    aboutLink.href = new URL("about/", homeLink.href).href;
-    aboutLink.textContent = "About";
-    aboutLink.addEventListener("click", () => { nav.classList.remove("open"); menuToggle?.setAttribute("aria-expanded", "false"); });
-    homeLink.insertAdjacentElement("afterend", aboutLink);
-  }
+  const originalLinks = Array.from(nav.querySelectorAll('a'));
+  const findLink = test => originalLinks.find(test);
+  const home = findLink(a => a.textContent.trim() === 'Home');
+  const base = home ? new URL(home.getAttribute('href'), window.location.href) : new URL('./', window.location.href);
+  const makeLink = (label, href) => { const a = document.createElement('a'); a.href = new URL(href, base).href; a.textContent = label; return a; };
+  const findHref = pattern => findLink(a => pattern.test(a.getAttribute('href') || ''))?.getAttribute('href');
+  const group = (label, entries, cls) => {
+    const d = document.createElement('details'); d.className = 'nav-group ' + cls;
+    const summary = document.createElement('summary'); summary.textContent = label; d.appendChild(summary);
+    const panel = document.createElement('div'); panel.className = 'nav-group__panel';
+    entries.forEach(([text, href]) => panel.appendChild(makeLink(text, href))); d.appendChild(panel);
+    d.addEventListener('toggle', () => { if (d.open) nav.querySelectorAll('.nav-group[open]').forEach(other => { if (other !== d) other.open = false; }); });
+    return d;
+  };
+  nav.replaceChildren(
+    makeLink('Home', './'),
+    group('Kittens', [['Current Fosters', findHref(/all-kittens/) || 'all-kittens/'], ['Adoptable Kittens', findHref(/available-kittens/) || 'available-kittens/'], ['Foster Alumni', findHref(/foster-alumni/) || 'foster-alumni/'], ['Find Your Match', findHref(/find-your-match/) || 'find-your-match/']], 'nav-group--kittens'),
+    group('Adoption Info', [['How to Adopt', findHref(/how-to-adopt/) || 'how-to-adopt/'], ['Events', findHref(/events/) || 'events/'], ['FAQ', findHref(/faq/) || 'faq/']], 'nav-group--info'),
+    makeLink('About', 'about/'),
+    makeLink('Contact', findHref(/#contact/) || './#contact')
+  );
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.querySelectorAll('.nav-group').forEach(d => { d.open = false; }); nav.classList.remove('open'); menuToggle?.setAttribute('aria-expanded', 'false'); }));
 }
-
-// Add the kitten matcher to shared navigation on every page.
-if (nav) {
-  const homeLink = nav.querySelector('a[href="./"], a[href="../"]');
-  const alreadyAdded = nav.querySelector('a[href$="find-your-match/"]');
-  if (homeLink && !alreadyAdded) {
-    const matchLink = document.createElement("a");
-    matchLink.href = new URL("find-your-match/", homeLink.href).href;
-    matchLink.textContent = "Find Your Match";
-    matchLink.addEventListener("click", () => { nav.classList.remove("open"); menuToggle?.setAttribute("aria-expanded", "false"); });
-    nav.appendChild(matchLink);
-  }
-}
-
-
 // Load the compact kitten-question paw button on every page.
 if (nav && !document.querySelector('script[data-paws-question-helper]')) {
   const homeLink = nav.querySelector('a[href="./"], a[href="../"]');
