@@ -91,7 +91,7 @@ function renderKittenCard(kitten) {
       <p>${escapeHTML(shortBlurb(kitten))}</p>
       <div class="kitten-journey" aria-label="Foster journey: ${escapeHTML(journey.label)}">
         <div class="kitten-journey__heading"><span>Foster journey</span><strong>${escapeHTML(journey.label)}</strong></div>
-        <div class="kitten-journey__track" role="progressbar" aria-label="Foster journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${journey.value}"><span style="width:${journey.value}%"></span></div>
+        <div class="kitten-journey__track" role="progressbar" aria-label="Foster journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${journey.value}" style="--journey-progress:${journey.value}%"><span></span></div>
       </div>
     </div>
   </article>`;
@@ -124,6 +124,28 @@ function renderAllKittens() {
       </section>
     `;
   }).join("");
+
+  // Animate each foster card once when it first enters the visible part of its litter carousel.
+  const journeyCards = Array.from(container.querySelectorAll(".kitten-card"));
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    journeyCards.forEach(card => {
+      card.classList.add("is-journey-visible");
+      card.querySelector(".kitten-journey__track")?.classList.add("is-filled");
+    });
+  } else {
+    journeyCards.forEach(card => {
+      const track = card.closest(".all-litters__cards");
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-journey-visible");
+          entry.target.querySelector(".kitten-journey__track")?.classList.add("is-filled");
+          observer.unobserve(entry.target);
+        });
+      }, { root: track || null, threshold: 0.42 });
+      observer.observe(card);
+    });
+  }
 
   const targetId = typeof window !== "undefined" ? decodeURIComponent(window.location.hash.slice(1)) : "";
   const targetMatch = targetId.match(/^litter-(\d+)(?:--(.+))?$/);
