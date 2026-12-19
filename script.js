@@ -131,7 +131,10 @@ function renderAbout() {
     </details>`).join("");
 
   container.innerHTML = `
-    <div class="about-accent"><span>Since</span><strong>2024</strong><span>${totals.kittenCount} kittens fostered</span></div>
+    <div class="about-accent" aria-label="Foster milestones">
+      <div class="about-stat"><span>Fostering since</span><strong>2024</strong></div>
+      <div class="about-stat"><strong>${totals.kittenCount}</strong><span>kittens fostered</span></div>
+    </div>
     <div>
       <p class="eyebrow">About Paws &amp; Purr Fosters</p>
       ${sections}
