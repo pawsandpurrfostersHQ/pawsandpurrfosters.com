@@ -30,26 +30,22 @@ function nextLocalDayStart(k){const a=k.split("-").map(Number);return laDate(a[0
 function laZoneLabel(date){return new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",timeZoneName:"short"}).formatToParts(date||new Date()).find(x=>x.type==="timeZoneName")?.value||"PT";}
 function timeForVisitor(value,when){const z=Intl.DateTimeFormat().resolvedOptions().timeZone;return z&&z!=="America/Los_Angeles"?String(value||"")+" ("+laZoneLabel(when)+")":String(value||"");}
 function cd(start,end,label){
- const now=new Date(),ms=start-now;
- if(ms>0){
-  if(ms>86400000){const days=Math.ceil(ms/86400000);return days===1?"Coming tomorrow!":"Coming in "+days+" days!";}
-  const totalMinutes=Math.max(1,Math.floor(ms/60000));
-  const hours=Math.floor(totalMinutes/60),minutes=totalMinutes%60;
-  if(hours&&minutes)return "Happening in "+hours+" "+(hours===1?"hour":"hours")+" and "+minutes+" "+(minutes===1?"minute":"minutes")+"!";
-  if(hours)return "Happening in "+hours+" "+(hours===1?"hour":"hours")+"!";
-  return "Happening in "+totalMinutes+" "+(totalMinutes===1?"minute":"minutes")+"!";
+ const now=new Date();
+ if(now>=start){
+  if(end&&now>=end)return "You missed us today!";
+  return "Happening Now!";
  }
- if(end&&now>=end)return "You missed us today!";
- if(!end&&label==="Kitty Yoga")return "Kitty Yoga is starting!";
- if(now-start<60000)return "Just started!";
- if(end){
-  const totalMinutes=Math.max(1,Math.floor((end-now)/60000));
-  const hours=Math.floor(totalMinutes/60),minutes=totalMinutes%60;
-  if(hours&&minutes)return hours+" "+(hours===1?"hour":"hours")+" and "+minutes+" "+(minutes===1?"minute":"minutes")+" left!";
-  if(hours)return hours+" "+(hours===1?"hour":"hours")+" left!";
-  return totalMinutes+" "+(totalMinutes===1?"minute":"minutes")+" left!";
- }
- return "Happening Now!";
+ const startDay=new Date(start.getFullYear(),start.getMonth(),start.getDate());
+ const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const days=Math.round((startDay-today)/86400000);
+ if(days>1)return "Happening in "+days+" days!";
+ if(days===1)return "Happening tomorrow!";
+ const ms=start-now;
+ const totalMinutes=Math.max(1,Math.ceil(ms/60000));
+ const hours=Math.floor(totalMinutes/60),minutes=totalMinutes%60;
+ if(hours&&minutes)return "Happening in "+hours+" "+(hours===1?"hour":"hours")+" and "+minutes+" "+(minutes===1?"minute":"minutes")+"!";
+ if(hours)return "Happening in "+hours+" "+(hours===1?"hour":"hours")+"!";
+ return "Happening in "+totalMinutes+" "+(totalMinutes===1?"minute":"minutes")+"!";
 }
 function countdown(start,end,label){return '<span class="event-countdown" data-start="'+start.toISOString()+'" data-end="'+(end?end.toISOString():"")+'" data-label="'+esc(label||"")+'">'+esc(cd(start,end,label))+'</span>';}
 function tick(){document.querySelectorAll("[data-start]").forEach(n=>{const s=new Date(n.dataset.start),e=n.dataset.end?new Date(n.dataset.end):null;if(!isNaN(s))n.textContent=cd(s,e,n.dataset.label);});}
