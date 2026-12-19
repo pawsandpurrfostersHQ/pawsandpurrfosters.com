@@ -6555,3 +6555,33 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
  .contact-card--journey .stay-connected-copy,
  .contact-card--journey .social-buttons { grid-column:1; grid-row:auto; }
 }
+
+/* About page navigation and homepage story teaser. */
+.about-stat--center { padding:20px 12px; border-radius:16px; background:rgba(255,255,255,.72); box-shadow:0 8px 20px rgba(62,67,57,.05); }
+.about-stat--center strong { color:var(--purple-dark); }
+.about-preview { max-width:1120px; margin:0 auto; }
+.about-preview-card { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(180px,.7fr); align-items:center; gap:30px; padding:clamp(26px,4vw,46px); border:1px solid rgba(117,98,141,.14); border-radius:25px; background:linear-gradient(115deg,#f1f5ed,#f8f5fa 75%); }
+.about-preview-copy h2 { max-width:620px; margin:6px 0 12px; color:var(--purple-dark); font-size:clamp(29px,4vw,43px); }
+.about-preview-copy p:not(.eyebrow) { max-width:620px; color:var(--muted); line-height:1.7; }
+.about-preview-copy .button { margin-top:12px; }
+.about-preview-mark { display:grid; place-items:center; min-height:190px; border-radius:20px; background:rgba(255,255,255,.72); }
+.about-preview-mark img { width:min(78%,220px); max-height:210px; object-fit:contain; filter:drop-shadow(0 8px 14px rgba(62,67,57,.08)); transition:transform .35s ease; }
+.about-preview-card:hover .about-preview-mark img { transform:translateY(-4px) rotate(-2deg); }
+.stay-connected-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,105px); min-height:215px; }
+.stay-connected-photo--1,.stay-connected-photo--2,.stay-connected-photo--3,.stay-connected-photo--4 { grid-row:auto; transform:none; }
+.stay-connected-photo--1 { transform:rotate(-2deg); }
+.stay-connected-photo--2 { transform:translateY(5px) rotate(2deg); }
+.stay-connected-photo--3 { transform:translateY(-4px) rotate(-2deg); }
+.stay-connected-photo--4 { transform:translateY(3px) rotate(2deg); }
+.about-page-shell { padding-top:52px; }
+.about-page-intro { margin-bottom:24px; }
+.about-page-next { margin:44px auto 0; padding:34px 22px; border-radius:23px; background:linear-gradient(120deg,#edf2e9,#f8f5fa); text-align:center; }
+.about-page-next h2 { margin:5px auto 18px; font-size:clamp(27px,3.5vw,38px); }
+@media(max-width:760px) {
+ .about-preview-card { grid-template-columns:1fr; gap:18px; text-align:center; }
+ .about-preview-copy p:not(.eyebrow) { margin-left:auto; margin-right:auto; }
+ .about-preview-mark { min-height:140px; }
+ .about-preview-mark img { max-height:135px; }
+ .stay-connected-gallery { width:min(100%,360px); grid-template-rows:repeat(2,88px); min-height:182px; }
+ .about-milestones .about-stat--center { padding:10px 4px; }
+}
