@@ -437,21 +437,28 @@ function renderEvents() {
       const timeText = countdown.dataset.time;
       const startAt = dateText && timeText ? new Date(`${dateText}T${timeText}:00`) : null;
       const refreshCountdown = () => {
-        if (!startAt || Number.isNaN(startAt.getTime()) || startAt <= new Date()) {
+        if (!startAt || Number.isNaN(startAt.getTime())) {
           countdown.textContent = "Next adoption event details coming soon";
           countdown.hidden = false;
           return;
         }
-        const remaining = startAt.getTime() - Date.now();
-        if (remaining > 86400000) {
-          const days = Math.ceil(remaining / 86400000);
-          countdown.textContent = days === 1 ? "Coming tomorrow!" : `Coming in ${days} days!`;
-        } else if (remaining >= 3600000) {
-          const hours = Math.floor(remaining / 3600000);
-          countdown.textContent = `Happening in ${hours} ${hours === 1 ? "hour" : "hours"}!`;
+        const now = new Date();
+        if (now >= startAt) {
+          countdown.textContent = "Happening Now!";
         } else {
-          const minutes = Math.max(1, Math.ceil(remaining / 60000));
-          countdown.textContent = `Happening in ${minutes} ${minutes === 1 ? "minute" : "minutes"}!`;
+          const startDay = new Date(startAt.getFullYear(), startAt.getMonth(), startAt.getDate());
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const days = Math.round((startDay - today) / 86400000);
+          if (days > 1) countdown.textContent = `Happening in ${days} days!`;
+          else if (days === 1) countdown.textContent = "Happening tomorrow!";
+          else {
+            const totalMinutes = Math.max(1, Math.ceil((startAt.getTime() - now.getTime()) / 60000));
+            const hours = Math.floor(totalMinutes / 60);
+            const minutes = totalMinutes % 60;
+            if (hours && minutes) countdown.textContent = `Happening in ${hours} ${hours === 1 ? "hour" : "hours"} and ${minutes} ${minutes === 1 ? "minute" : "minutes"}!`;
+            else if (hours) countdown.textContent = `Happening in ${hours} ${hours === 1 ? "hour" : "hours"}!`;
+            else countdown.textContent = `Happening in ${minutes} ${minutes === 1 ? "minute" : "minutes"}!`;
+          }
         }
         countdown.hidden = false;
       };
