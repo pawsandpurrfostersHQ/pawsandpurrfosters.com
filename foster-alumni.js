@@ -311,6 +311,23 @@ function renderFosterAlumni(kittenList, today = new Date()) {
   });
   container.innerHTML = renderedLitters.join("");
 
+  const litterHeadings = Array.from(container.querySelectorAll(".alumni-litter-heading"));
+  litterHeadings.forEach(heading => heading.classList.add("alumni-heading-reveal"));
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    litterHeadings.forEach(heading => heading.classList.add("is-alumni-heading-visible"));
+  } else {
+    litterHeadings.forEach(heading => {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-alumni-heading-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.35 });
+      observer.observe(heading);
+    });
+  }
+
   const alignHashTarget = () => {
     if (!window.location.hash) return;
     let hashId = "";
