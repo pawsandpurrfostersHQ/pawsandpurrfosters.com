@@ -33,6 +33,15 @@ function cd(start,end,label){
  const now=new Date();
  if(now>=start){
   if(end&&now>=end)return "You missed us today!";
+  if(end){
+   const remaining=Math.max(1,Math.ceil((end-now)/60000));
+   const hours=Math.floor(remaining/60),minutes=remaining%60;
+   let left="";
+   if(hours&&minutes)left=hours+" "+(hours===1?"hour":"hours")+" and "+minutes+" "+(minutes===1?"minute":"minutes");
+   else if(hours)left=hours+" "+(hours===1?"hour":"hours");
+   else left=minutes+" "+(minutes===1?"minute":"minutes");
+   return "Happening now · ends in "+left+"!";
+  }
   return "Happening Now!";
  }
  const startDay=new Date(start.getFullYear(),start.getMonth(),start.getDate());
