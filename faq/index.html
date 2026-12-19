@@ -210,6 +210,9 @@
         items.forEach(other => {
           if (other !== item) other.open = false;
         });
+        requestAnimationFrame(() => {
+          item.querySelector("summary")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
       }));
     })();
   </script>
