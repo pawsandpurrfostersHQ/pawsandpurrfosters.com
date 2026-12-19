@@ -335,15 +335,15 @@
     }
 
     if (hasDogs()) {
-      const possible = pairs.find(pair => pair.profile.dogFit === "unknown");
-      const possibleNames = possible ? possible.kittens.map(kitten => kitten.name).join(" and ") : "";
+      const possible = pairs.find(pair => pair.kittens.some(kitten => ["diego","valentina"].includes(String(kitten.id).toLowerCase())));
       const otherPetNote = hasOtherPets()
-        ? '<section class="quiz-info-panel"><h3>A note about other pets in your home</h3><p>We have limited information about how our foster kittens may do with other types of animals, including birds, small animals, and other pets. You are welcome to contact us with questions so we can talk through your household.</p></section>'
+        ? '<section class="quiz-info-panel"><h3>A note about other pets in your home</h3><p>We have limited information about how our foster kittens may do with other types of animals, including birds and small animals. Please contact the foster team and rescue so we can talk through your household.</p></section>'
         : "";
-      const message = possible
-        ? possibleNames + " may be the best pair to start a conversation about. They are outgoing and curious, but their experience living with dogs is unknown. A calm, cat-friendly dog may be a possibility; compatibility cannot be confirmed."
-        : "We do not currently have a pair with confirmed dog compatibility. Please check the rescue’s wider adoption listings for other possibilities.";
-      resultsHost.innerHTML = otherPetNote + '<section class="quiz-no-match"><h3>We don’t currently have a confirmed dog-friendly pair.</h3><p>' + escapeHtml(message) + '</p><p>For other available cats and kittens, visit No Paws Left Behind Kitty Rescue’s adoption listings.</p><p><a href="./#contact">Contact us with questions about our current foster kittens.</a></p></section>' + (possible ? pairCard(possible, "Not a confirmed match: this pair has not had direct experience living with dogs.", "Their dog compatibility is unknown, so a conversation and careful planning would be essential.") : "");
+      const message = "None of the kittens currently in our foster care have lived with dogs, so their experience with dogs is unknown. We have had previous foster kittens successfully adopted into homes with dogs. A calm, friendly dog who is already comfortable around cats may be a possibility, but compatibility can never be guaranteed and introductions must be thoughtful and supervised.";
+      const recommendation = possible
+        ? '<section class="quiz-recommendation"><h3>A pair to consider: Diego and Valentina</h3><p>Based on their personalities, Diego and Valentina may be the pair most worth discussing for a home with a dog. This is our foster team’s recommendation to explore, not a confirmed dog-friendly match. The resident dog must already be friendly and comfortable with cats, and the rescue should help assess whether the household is a suitable fit.</p></section>' + pairCard(possible, "Possible household fit only — their experience with dogs is unknown. Please discuss your dog and introduction plan with the foster team and rescue.")
+        : '<p>We do not currently have a pair we can recommend for a dog household based on the information available.</p>';
+      resultsHost.innerHTML = otherPetNote + '<section class="quiz-no-match"><h3>Dog compatibility needs a conversation.</h3><p>' + escapeHtml(message) + '</p>' + recommendation + '<p>We are a foster home, not the adoption agency. Our kittens are placed with us through No Paws Left Behind Kitty Rescue, which handles applications and adoptions.</p><p>For more cats and kittens in the rescue’s other foster homes, visit <a href="https://www.nopawsleftbehindkittyrescue.com/" target="_blank" rel="noopener noreferrer">No Paws Left Behind Kitty Rescue’s website</a> or browse the rescue’s <a href="https://www.petfinder.com/member/us/ca/oakley/no-paws-left-behind-kitty-rescue-ca3018/" target="_blank" rel="noopener noreferrer">Petfinder adoption listings</a>. There are more wonderful cats and kittens to meet, so please don’t be discouraged if our current foster pairs aren’t the right fit.</p><p><a href="./#contact">Contact Paws &amp; Purr Fosters with questions about our current foster kittens.</a></p></section>';
       return;
     }
 
