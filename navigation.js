@@ -27,6 +27,18 @@ if (nav) {
   }
 }
 
+// Add the dedicated About page to shared navigation on every page.
+if (nav) {
+  const homeLink = nav.querySelector('a[href="./"], a[href="../"]');
+  if (homeLink && !nav.querySelector('a[href$="about/"]')) {
+    const aboutLink = document.createElement("a");
+    aboutLink.href = new URL("about/", homeLink.href).href;
+    aboutLink.textContent = "About";
+    aboutLink.addEventListener("click", () => { nav.classList.remove("open"); menuToggle?.setAttribute("aria-expanded", "false"); });
+    homeLink.insertAdjacentElement("afterend", aboutLink);
+  }
+}
+
 // Add the kitten matcher to shared navigation on every page.
 if (nav) {
   const homeLink = nav.querySelector('a[href="./"], a[href="../"]');
