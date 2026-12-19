@@ -119,25 +119,54 @@ function renderAbout() {
     const linked = escaped.replace(rescueName, `<strong><a href="https://www.nopawsleftbehindkittyrescue.com/" target="_blank" rel="noopener noreferrer">${rescueName}</a></strong>`);
     return `<p>${linked}</p>`;
   };
-  const sections = ABOUT_STORY.sections.map((section, index) => `
-    <details class="about-story-accordion">
-      <summary class="about-story-summary">
-        <span>${escapeHTML(section.heading)}</span>
-        <span class="about-story-chevron" aria-hidden="true">⌄</span>
-      </summary>
-      <div class="about-story-body">
-        ${section.paragraphs.map(renderParagraph).join("")}
-      </div>
-    </details>`).join("");
-
+  const story = ABOUT_STORY.sections;
+  const team = story[0];
+  const logo = story[1];
+  const care = story[2];
+  const storyCard = (section, className, number, label) => `
+    <article class="about-story-card ${className} paws-reveal">
+      <div class="about-story-card__top"><span class="about-story-number">${number}</span><span class="about-story-label">${label}</span></div>
+      <h3>${escapeHTML(section.heading)}</h3>
+      <div class="about-story-copy">${section.paragraphs.map(renderParagraph).join("")}</div>
+    </article>`;
+  const kittens = Array.isArray(window.PAWS_KITTENS) ? window.PAWS_KITTENS.filter(kitten => kitten.image).slice(0, 3) : [];
+  const momentPhotos = kittens.map((kitten, i) => `<img src="${escapeHTML(kitten.image)}" alt="${escapeHTML(kitten.name)}" loading="lazy" class="stay-connected-photo stay-connected-photo--${i + 1}">`).join("");
   container.innerHTML = `
-    <div class="about-accent" aria-label="Foster milestones">
-      <div class="about-stat"><span>Fostering since</span><strong data-count-to="2024">2024</strong></div>
-      <div class="about-stat"><strong data-count-to="${totals.kittenCount}">${totals.kittenCount}</strong><span>kittens fostered</span></div>
+    <div class="about-milestones paws-reveal" aria-label="Foster milestones">
+      <div class="about-milestones__intro"><p class="eyebrow">A little love, a lot of little paws</p><h2>Every kitten has a story.</h2><p>Here’s a little of ours.</p></div>
+      <div class="about-accent">
+        <div class="about-stat"><span>Fostering since</span><strong data-count-to="2024">2024</strong></div>
+        <div class="about-stat"><strong data-count-to="${totals.kittenCount}">${totals.kittenCount}</strong><span>kittens fostered</span></div>
+        <div class="about-stat"><strong data-count-to="${Number.parseInt(totals.currentLitter, 10)}">${totals.currentLitter}</strong><span>foster litters</span></div>
+      </div>
     </div>
-    <div>
-      <p class="eyebrow">About Paws &amp; Purr Fosters</p>
-      ${sections}
+    <div class="about-story-intro paws-reveal">
+      <p class="eyebrow">Behind the paws</p>
+      <h2>More than a place to stay. A place to grow.</h2>
+      <p>Every kitten who comes through our home brings a new personality, a new little adventure, and another reason we love fostering.</p>
+    </div>
+    <div class="about-story-flow">
+      ${storyCard(team, "about-story-card--team", "01", "The people")}
+      <article class="about-story-card about-story-card--logo paws-reveal">
+        <div class="about-story-logo-art"><img src="assets/main-logo.PNG" alt="Paws &amp; Purr Fosters logo" loading="lazy"><span>Inspired by Figaro</span></div>
+        <div class="about-story-logo-copy"><div class="about-story-card__top"><span class="about-story-number">02</span><span class="about-story-label">The meaning</span></div><h3>${escapeHTML(logo.heading)}</h3><div class="about-story-copy">${logo.paragraphs.map(renderParagraph).join("")}</div></div>
+      </article>
+      ${storyCard(care, "about-story-card--care", "03", "The everyday")}
+    </div>
+    <div class="about-care-journey paws-reveal">
+      <p class="eyebrow">The little things that matter</p>
+      <h3>Growing into their next chapter</h3>
+      <div class="about-care-steps">
+        <div><span class="about-care-icon" aria-hidden="true">♡</span><strong>A safe place</strong><p>A comfortable home, individual care, and time to settle in.</p></div>
+        <div><span class="about-care-icon" aria-hidden="true">✧</span><strong>Confidence &amp; connection</strong><p>Play, affection, socialization, and learning at their own pace.</p></div>
+        <div><span class="about-care-icon" aria-hidden="true">→</span><strong>Ready for what’s next</strong><p>Getting to know each kitten so we can help them find a loving match.</p></div>
+      </div>
+    </div>
+    <div class="about-story-ending paws-reveal">
+      <p class="eyebrow">And the journey continues</p>
+      <h2>Every little journey deserves a happy ending.</h2>
+      <p>Meet the kittens who are still writing their stories, or visit the alumni who have found their forever homes.</p>
+      <div class="about-ending-actions"><a class="button primary" href="all-kittens/">Meet the current fosters</a><a class="button secondary" href="foster-alumni/">Visit foster alumni</a></div>
     </div>`;
   const counters = Array.from(container.querySelectorAll("[data-count-to]"));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -146,9 +175,9 @@ function renderAbout() {
     if (!Number.isFinite(target)) return;
     if (reduceMotion) { element.textContent = String(target); return; }
     const duration = 1050;
-    const start = performance.now();
+    const startTime = performance.now();
     const tick = now => {
-      const progress = Math.min(1, (now - start) / duration);
+      const progress = Math.min(1, (now - startTime) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
       element.textContent = String(Math.round(target * eased));
       if (progress < 1) requestAnimationFrame(tick);
@@ -157,15 +186,41 @@ function renderAbout() {
     requestAnimationFrame(tick);
   };
   if ("IntersectionObserver" in window && !reduceMotion) {
-    const counterObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.7 });
+    const counterObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      animateCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }), { threshold: 0.7 });
     counters.forEach(counter => counterObserver.observe(counter));
   } else counters.forEach(animateCounter);
+  initPawsReveals(container);
+}
+
+function initPawsReveals(root = document) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targets = Array.from(root.querySelectorAll(".paws-reveal"));
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    targets.forEach(target => target.classList.add("is-visible"));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("is-visible");
+    observer.unobserve(entry.target);
+  }), { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+  targets.forEach((target, index) => {
+    target.style.setProperty("--paws-reveal-delay", `${Math.min(index % 3, 2) * 90}ms`);
+    observer.observe(target);
+  });
+}
+
+function renderStayConnectedGallery() {
+  const gallery = document.querySelector("#stay-connected-gallery");
+  if (!gallery || !Array.isArray(window.PAWS_KITTENS)) return;
+  const photos = window.PAWS_KITTENS.filter(kitten => kitten.image).slice(0, 3);
+  gallery.innerHTML = photos.map((kitten, index) =>
+    `<img class="stay-connected-photo stay-connected-photo--${index + 1}" src="${escapeHTML(kitten.image)}" alt="" loading="lazy">`
+  ).join("");
 }
 
 function renderFosterPhotoCarousel() {
@@ -546,8 +601,10 @@ function renderEvents() {
   }
 }
 renderAbout();
+initPawsReveals(document);
 renderFosterPhotoCarousel();
 renderKittenCards();
+renderStayConnectedGallery();
 renderEvents();
 if (window.initPawsAttendeeGalleries) window.initPawsAttendeeGalleries();
 
