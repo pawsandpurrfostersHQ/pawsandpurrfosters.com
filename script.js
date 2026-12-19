@@ -129,8 +129,6 @@ function renderAbout() {
       <h3>${escapeHTML(section.heading)}</h3>
       <div class="about-story-copy">${section.paragraphs.map(renderParagraph).join("")}</div>
     </article>`;
-  const kittens = Array.isArray(window.PAWS_KITTENS) ? window.PAWS_KITTENS.filter(kitten => kitten.image).slice(0, 3) : [];
-  const momentPhotos = kittens.map((kitten, i) => `<img src="${escapeHTML(kitten.image)}" alt="${escapeHTML(kitten.name)}" loading="lazy" class="stay-connected-photo stay-connected-photo--${i + 1}">`).join("");
   container.innerHTML = `
     <div class="about-milestones paws-reveal" aria-label="Foster milestones">
       <div class="about-milestones__intro"><p class="eyebrow">A little love, a lot of little paws</p><h2>Every kitten has a story.</h2><p>Here’s a little of ours.</p></div>
@@ -193,7 +191,6 @@ function renderAbout() {
     }), { threshold: 0.7 });
     counters.forEach(counter => counterObserver.observe(counter));
   } else counters.forEach(animateCounter);
-  initPawsReveals(container);
 }
 
 function initPawsReveals(root = document) {
