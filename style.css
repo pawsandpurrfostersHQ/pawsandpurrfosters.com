@@ -6280,12 +6280,17 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
 .kitten-journey__track { overflow: hidden; }
 .kitten-journey__track > span {
   display: block;
-  width: 0;
+  width: var(--journey-progress, 0%);
   height: 100%;
   border-radius: inherit;
-  transition: width .85s cubic-bezier(.2,.7,.2,1);
 }
-.kitten-journey__track.is-filled > span { width: var(--journey-progress, 0%); }
+.kitten-journey__track.is-filled > span {
+  animation: paws-journey-fill .85s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes paws-journey-fill {
+  from { width: 0; }
+  to { width: var(--journey-progress, 0%); }
+}
 .all-litters__cards .kitten-card.is-journey-visible .status-badge.status-available,
 .all-litters__cards .kitten-card.is-journey-visible .status-badge.status-returned {
   animation: paws-ready-arrive .7s cubic-bezier(.18,.75,.25,1) both;
@@ -6310,9 +6315,11 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
   box-shadow: 0 5px 14px rgba(62,67,57,.10);
 }
 #foster-alumni .alumni-card {
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .22s ease;
+}
+#foster-alumni .alumni-card.alumni-card-reveal:not(.is-alumni-visible) {
   opacity: 0;
   transform: translateY(13px);
-  transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .22s ease;
 }
 #foster-alumni .alumni-card.is-alumni-visible { opacity: 1; transform: translateY(0); }
 #foster-alumni .alumni-card.is-alumni-visible:hover,
@@ -6358,6 +6365,6 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
     transition: none !important;
     transform: none !important;
   }
-  #foster-alumni .alumni-card { opacity: 1; }
+  #foster-alumni .alumni-card { opacity: 1; transform: none; }
   .kitten-journey__track > span { width: var(--journey-progress, 0%); transition: none; }
 }
