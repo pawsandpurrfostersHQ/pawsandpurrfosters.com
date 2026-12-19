@@ -493,6 +493,21 @@ if (typeof window !== "undefined") {
     console.error("Foster alumni data is missing or invalid.");
   } else {
     renderFosterAlumni(alumni);
+    const alumniCards = Array.from(document.querySelectorAll("#foster-alumni .alumni-card"));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      alumniCards.forEach(card => card.classList.add("is-alumni-visible"));
+    } else {
+      alumniCards.forEach(card => {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-alumni-visible");
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.18 });
+        observer.observe(card);
+      });
+    }
   }
 }
 
