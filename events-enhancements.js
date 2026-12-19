@@ -35,6 +35,7 @@ function cd(start,end,label){
   if(end&&now>=end)return "You missed us today!";
   if(end){
    const remaining=Math.max(1,Math.ceil((end-now)/60000));
+   if(remaining===30)return "Last call to stop by!";
    const hours=Math.floor(remaining/60),minutes=remaining%60;
    let left="";
    if(hours&&minutes)left=hours+" "+(hours===1?"hour":"hours")+" and "+minutes+" "+(minutes===1?"minute":"minutes");
