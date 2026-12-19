@@ -39,15 +39,16 @@ const ABOUT_STORY = {
     {
       heading: "The People Behind Paws & Purrs",
       paragraphs: [
-        "Paws & Purr Fosters is a family-supported fostering effort built around our shared love for caring for kittens. My brother primarily looks after our younger kittens, while I focus on social media and caring for our older kittens. We each bring something different to the experience, but we're both dedicated to giving every kitten a loving home while they wait for their forever family.",
+        "We’re Michelle and Alistair, a brother-and-sister foster team. Alistair primarily looks after our younger kittens, while Michelle focuses on social media, capturing their personalities through photos, and caring for our older kittens. We each bring something different to the experience, but we share the same dedication to giving every kitten a loving home while they wait for their forever family.",
         "We officially began fostering on February 29, 2024, with No Paws Left Behind Kitty Rescue. Kittens are placed in our home through the rescue, which we're incredibly grateful for. The rescue provides support throughout the fostering and adoption process, including medical care, supplies, and handling adoptions. Our role is to provide each kitten with a loving foster home, get to know their individual personality, and help prospective adopters learn more about finding the right match for their home."
       ]
     },
     {
       heading: "The story behind our logo",
       paragraphs: [
-        "Before officially becoming a foster home, we unexpectedly took in and raised a little kitten named Figaro, whom we affectionately called Fig. Sadly, he unexpectedly passed away in 2020. Although our time with him was short, raising Fig showed us just how special and rewarding caring for a kitten could be.",
-        "Fig left a lasting impact on our lives and inspired us to begin fostering. Paws & Purr Fosters is one way we continue to honor his memory and the love he brought into our home."
+        "Before officially becoming a foster home, we unexpectedly took in and raised a little kitten named Figaro, whom we affectionately called Fig. He was our very first unofficial foster kitten, and the logo you see here is Fig. Although he passed away in 2020, the love he brought into our home stayed with us.",
+        "We also cared for a little kitten named Toby after he was abandoned. Raising and helping him grow was another part of those early experiences that showed us how meaningful it could be to give a kitten a safe, loving place to land.",
+        "Fig’s impact stayed with us and helped lead us toward fostering. Paws & Purr Fosters is one way we continue to carry that love forward and give other kittens the care and chance he inspired us to share."
       ]
     },
     {
