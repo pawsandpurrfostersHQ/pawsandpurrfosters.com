@@ -6585,3 +6585,42 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
  .stay-connected-gallery { width:min(100%,360px); grid-template-rows:repeat(2,88px); min-height:182px; }
  .about-milestones .about-stat--center { padding:10px 4px; }
 }
+
+/* Shared grouped navigation: clear top-level choices with compact dropdown panels. */
+.nav { align-items:center; gap:clamp(13px,1.7vw,24px); }
+.nav-group { position:relative; }
+.nav-group > summary {
+  display:flex; align-items:center; gap:7px; list-style:none; cursor:pointer;
+  color:var(--purple-dark); font-size:13px; font-weight:700; padding:10px 2px;
+  transition:color .2s ease;
+}
+.nav-group > summary::-webkit-details-marker { display:none; }
+.nav-group > summary::after {
+  width:7px; height:7px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+  content:""; transform:translateY(-2px) rotate(45deg); transition:transform .2s ease;
+}
+.nav-group[open] > summary::after { transform:translateY(2px) rotate(225deg); }
+.nav-group > summary:hover { color:var(--sage-dark); }
+.nav-group > summary:focus-visible { outline:3px solid rgba(117,98,141,.4); outline-offset:4px; border-radius:5px; }
+.nav-group__panel {
+  position:absolute; z-index:30; top:calc(100% + 5px); left:-15px; min-width:190px;
+  display:grid; gap:3px; padding:9px; border:1px solid rgba(117,98,141,.16);
+  border-radius:15px; background:rgba(255,255,255,.98);
+  box-shadow:0 16px 38px rgba(48,52,45,.14);
+}
+.nav-group__panel a { display:block; padding:10px 12px; border-radius:9px; white-space:nowrap; }
+.nav-group__panel a:hover,.nav-group__panel a:focus-visible { background:#f0f3ed; color:var(--purple-dark); }
+@media(max-width:900px) {
+  .nav { align-items:stretch; gap:4px; }
+  .nav-group { width:100%; }
+  .nav-group > summary { justify-content:space-between; width:100%; padding:12px 15px; }
+  .nav-group__panel {
+    position:static; min-width:0; margin:0 10px 8px; padding:5px;
+    border:0; border-left:2px solid rgba(117,98,141,.2); border-radius:0;
+    background:rgba(245,247,242,.8); box-shadow:none;
+  }
+  .nav-group__panel a { padding:10px 14px; white-space:normal; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nav-group > summary,.nav-group > summary::after { transition:none!important; }
+}
