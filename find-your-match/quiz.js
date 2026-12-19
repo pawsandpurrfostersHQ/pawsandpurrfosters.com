@@ -27,6 +27,17 @@
       summary: "A curious, outgoing pair who bring plenty of play and activity. They are social and affectionate, with a little independence alongside their love of exploring.",
       reason: "You described a home looking for an active, playful pair with a little more independence. Diego and Valentina are social and affectionate, with plenty of curiosity and a love of exploring.",
       caution: "Their dog compatibility is unknown — they have not had direct experience with dogs. A calm, cat-friendly dog may be a possibility, but this is not a confirmed match."
+    },
+    "harvey-melody": {
+      energy: "calm",
+      affection: "middle",
+      catFit: "yes",
+      dogFit: "no",
+      kidFit: { older: "yes", younger: "yes" },
+      intro: "They should do well with other cats with a proper introduction. A home without dogs is recommended.",
+      summary: "A calmer, more relaxed pair with a little bit of playfulness and a comfortable middle ground for affection.",
+      reason: "You described a home looking for a calmer pair with balanced affection. Harvey and Melody are sweet, people-focused siblings who enjoy playtime and settling in together.",
+      caution: "They are not recommended for homes with dogs."
     }
   };
 
@@ -337,11 +348,19 @@
     }
 
     if (state.children === "younger" || state.children === "mixed") {
-      const possible = pairs.find(pair => pair.profile.kidFit?.younger === "possible");
-      const message = possible
-        ? "We do not have a confirmed match for a home with young children. " + possible.kittens.map(kitten => kitten.name).join(" and ") + " may be worth discussing, but their compatibility with younger children has not been directly established. Please ask the foster team and rescue before deciding."
-        : "We do not currently have a confirmed match for a home with young children. Please check No Paws Left Behind Kitty Rescue’s wider adoption listings for other possibilities.";
-      resultsHost.innerHTML = noMatchPanel("We don’t have a confirmed match for a home with young children.", message) + (possible ? pairCard(possible, "Their profile does not confirm compatibility with younger children. Please discuss your household with the foster team and rescue.") : "");
+      const possible = pairs.find(pair => pair.profile.kidFit?.younger === "yes")
+        || pairs.find(pair => pair.profile.kidFit?.younger === "possible");
+      const confirmed = Boolean(possible && possible.profile.kidFit?.younger === "yes");
+      if (!possible) {
+        resultsHost.innerHTML = noMatchPanel("We don’t have a confirmed match for a home with young children.", "None of our currently available foster pairs has documented compatibility with younger children. Please check No Paws Left Behind Kitty Rescue’s wider adoption listings for other possibilities.");
+        return;
+      }
+      const names = possible.kittens.map(kitten => kitten.name).join(" and ");
+      const heading = confirmed ? "A promising match for a home with young children" : "A possible match to discuss with the foster team";
+      const message = confirmed
+        ? names + " are currently our strongest match for a home with young children based on the information in their profiles. Every introduction should still be supervised, and the rescue can help talk through your household."
+        : names + " may be worth discussing, but their compatibility with younger children has not been directly established. Please ask the foster team and rescue before deciding.";
+      resultsHost.innerHTML = '<section class="quiz-result-intro"><h3>' + escapeHtml(heading) + '</h3><p>' + escapeHtml(message) + '</p></section>' + pairCard(possible, confirmed ? "Their profile indicates they may be a good fit for a home with younger children. Please discuss your household with the foster team and rescue." : "Their compatibility with younger children has not been directly established.");
       return;
     }
 
