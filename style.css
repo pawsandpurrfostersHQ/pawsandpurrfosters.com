@@ -6368,3 +6368,96 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
   #foster-alumni .alumni-card { opacity: 1; transform: none; }
   .kitten-journey__track > span { width: var(--journey-progress, 0%); transition: none; }
 }
+
+
+/* Final polish: lively milestones and tighter story-to-contact flow. */
+.about.section { padding-bottom: 18px; }
+.contact.section { padding-top: 18px; }
+.about-grid { gap: clamp(24px, 4vw, 48px); }
+.about-accent { min-height: 245px; }
+.about-stat strong { font-variant-numeric: tabular-nums; }
+.about-grid.is-visible .about-stat { animation-duration: .7s; }
+.about-story-accordion {
+  transition: border-color .22s ease, background-color .22s ease, box-shadow .22s ease;
+}
+.about-story-accordion[open] {
+  border-color: rgba(117,98,141,.3);
+  box-shadow: 0 8px 22px rgba(62,67,57,.055);
+}
+.about-story-accordion[open] .about-story-chevron { transform: rotate(180deg); }
+.about-story-chevron { transition: transform .25s ease; }
+
+/* Adoption-ready status gets a gentle double pulse once, as the card first appears. */
+.all-litters__cards .kitten-card.is-journey-visible .status-badge.status-available,
+.all-litters__cards .kitten-card.is-journey-visible .status-badge.status-returned {
+  animation: paws-ready-pulse 1.05s ease-in-out 2 both;
+}
+@keyframes paws-ready-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(117,98,141,0); }
+  48% { transform: scale(1.07); box-shadow: 0 0 0 5px rgba(117,98,141,.11); }
+}
+
+/* Litter headings gently arrive from the side once, then stay still. */
+#foster-alumni .alumni-heading-reveal {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1);
+}
+#foster-alumni .alumni-heading-reveal.is-alumni-heading-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Social links enter in a small stagger when the contact card comes into view. */
+.contact-card .social-buttons .button {
+  opacity: 0;
+  transform: translateY(9px);
+}
+.contact-card.is-visible .social-buttons .button {
+  animation: paws-contact-link-arrive .5s cubic-bezier(.2,.7,.2,1) both;
+}
+.contact-card.is-visible .social-buttons .button:nth-child(2) { animation-delay: .1s; }
+.contact-card.is-visible .social-buttons .button:nth-child(3) { animation-delay: .2s; }
+@keyframes paws-contact-link-arrive {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Email signup gently rises into view and gives a soft one-time emphasis. */
+.events-page .event-subscribe-card {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.events-page .event-subscribe-card.is-visible {
+  animation: paws-signup-arrive .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.events-page .event-subscribe-card.is-visible .event-subscribe-button {
+  animation: paws-signup-button 1s ease-in-out .45s 1 both;
+}
+@keyframes paws-signup-arrive {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes paws-signup-button {
+  0%,100% { transform: translateY(0); box-shadow: 0 0 0 0 rgba(117,98,141,0); }
+  45% { transform: translateY(-2px); box-shadow: 0 0 0 5px rgba(117,98,141,.10); }
+}
+.faq-item summary { scroll-margin-top: 105px; }
+@media (max-width:760px) {
+  .about.section { padding-bottom: 12px; }
+  .contact.section { padding-top: 12px; }
+  .about-grid { gap: 24px; }
+  .about-accent { min-height: 205px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .all-litters__cards .kitten-card.is-journey-visible .status-badge,
+  #foster-alumni .alumni-heading-reveal,
+  .contact-card .social-buttons .button,
+  .events-page .event-subscribe-card,
+  .events-page .event-subscribe-card.is-visible .event-subscribe-button {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
