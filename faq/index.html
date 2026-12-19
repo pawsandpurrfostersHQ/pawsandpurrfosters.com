@@ -203,6 +203,17 @@
   <script src="preview-bridge.js"></script>
   <script src="faq-guide.js?v=20261124-guide1"></script>
   <script>
+    (() => {
+      const items = Array.from(document.querySelectorAll(".faq-list > .faq-item"));
+      items.forEach(item => item.addEventListener("toggle", () => {
+        if (!item.open) return;
+        items.forEach(other => {
+          if (other !== item) other.open = false;
+        });
+      }));
+    })();
+  </script>
+  <script>
     (function () {
       const form = document.getElementById("faq-question-form");
       const options = document.getElementById("faq-kitten-options");
