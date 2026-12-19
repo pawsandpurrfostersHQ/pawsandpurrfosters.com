@@ -132,13 +132,40 @@ function renderAbout() {
 
   container.innerHTML = `
     <div class="about-accent" aria-label="Foster milestones">
-      <div class="about-stat"><span>Fostering since</span><strong>2024</strong></div>
-      <div class="about-stat"><strong>${totals.kittenCount}</strong><span>kittens fostered</span></div>
+      <div class="about-stat"><span>Fostering since</span><strong data-count-to="2024">2024</strong></div>
+      <div class="about-stat"><strong data-count-to="${totals.kittenCount}">${totals.kittenCount}</strong><span>kittens fostered</span></div>
     </div>
     <div>
       <p class="eyebrow">About Paws &amp; Purr Fosters</p>
       ${sections}
     </div>`;
+  const counters = Array.from(container.querySelectorAll("[data-count-to]"));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const animateCounter = element => {
+    const target = Number(element.dataset.countTo);
+    if (!Number.isFinite(target)) return;
+    if (reduceMotion) { element.textContent = String(target); return; }
+    const duration = 1050;
+    const start = performance.now();
+    const tick = now => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = String(Math.round(target * eased));
+      if (progress < 1) requestAnimationFrame(tick);
+      else element.textContent = String(target);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.7 });
+    counters.forEach(counter => counterObserver.observe(counter));
+  } else counters.forEach(animateCounter);
 }
 
 function renderFosterPhotoCarousel() {
