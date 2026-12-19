@@ -6721,3 +6721,32 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
     color:var(--purple-dark)!important;
   }
 }
+
+
+/* Stack simultaneous kitten updates so no badge can cover another. */
+.kitten-moment-badges{
+  top:12px;
+  right:12px;
+  bottom:auto;
+  left:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+}
+.kitten-moment-badge:not(.kitten-moment-badge--seasonal){
+  position:relative;
+  top:auto;
+  right:auto;
+  bottom:auto;
+  left:auto;
+  max-width:100%;
+  white-space:normal;
+}
+.kitten-moment-badge--seasonal{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  top:auto;
+  left:auto;
+}
