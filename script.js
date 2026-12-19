@@ -133,8 +133,8 @@ function renderAbout() {
     <div class="about-milestones paws-reveal" aria-label="Foster milestones">
       <div class="about-milestones__intro"><p class="eyebrow">A little love, a lot of little paws</p><h2>Every kitten has a story.</h2><p>Here’s a little of ours.</p></div>
       <div class="about-accent">
-        <div class="about-stat"><span>Fostering since</span><strong data-count-to="2024">2024</strong></div>
         <div class="about-stat"><strong data-count-to="${totals.kittenCount}">${totals.kittenCount}</strong><span>kittens fostered</span></div>
+        <div class="about-stat about-stat--center"><span>Fostering since</span><strong data-count-to="2024">2024</strong></div>
         <div class="about-stat"><strong data-count-to="${Number.parseInt(totals.currentLitter, 10)}">${totals.currentLitter}</strong><span>foster litters</span></div>
       </div>
     </div>
@@ -146,7 +146,7 @@ function renderAbout() {
     <div class="about-story-flow">
       ${storyCard(team, "about-story-card--team", "01", "The people")}
       <article class="about-story-card about-story-card--logo paws-reveal">
-        <div class="about-story-logo-art"><img src="assets/main-logo.PNG" alt="Paws &amp; Purr Fosters logo" loading="lazy"><span>Inspired by Figaro</span></div>
+        <div class="about-story-logo-art"><img src="assets/main-logo.PNG" alt="Paws &amp; Purr Fosters logo" loading="lazy"></div>
         <div class="about-story-logo-copy"><div class="about-story-card__top"><span class="about-story-number">02</span><span class="about-story-label">The meaning</span></div><h3>${escapeHTML(logo.heading)}</h3><div class="about-story-copy">${logo.paragraphs.map(renderParagraph).join("")}</div></div>
       </article>
       ${storyCard(care, "about-story-card--care", "03", "The everyday")}
@@ -214,7 +214,7 @@ function initPawsReveals(root = document) {
 function renderStayConnectedGallery() {
   const gallery = document.querySelector("#stay-connected-gallery");
   if (!gallery || !Array.isArray(window.PAWS_KITTENS)) return;
-  const photos = window.PAWS_KITTENS.filter(kitten => kitten.image).slice(0, 3);
+  const photos = window.PAWS_KITTENS.filter(kitten => kitten.image).slice(0, 4);
   gallery.innerHTML = photos.map((kitten, index) =>
     `<img class="stay-connected-photo stay-connected-photo--${index + 1}" src="${escapeHTML(kitten.image)}" alt="" loading="lazy">`
   ).join("");
