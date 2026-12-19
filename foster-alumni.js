@@ -494,6 +494,7 @@ if (typeof window !== "undefined") {
   } else {
     renderFosterAlumni(alumni);
     const alumniCards = Array.from(document.querySelectorAll("#foster-alumni .alumni-card"));
+    alumniCards.forEach(card => card.classList.add("alumni-card-reveal"));
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
       alumniCards.forEach(card => card.classList.add("is-alumni-visible"));
     } else {
