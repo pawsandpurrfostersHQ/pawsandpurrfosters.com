@@ -32,7 +32,7 @@ if (nav) {
   const originalLinks = Array.from(nav.querySelectorAll('a'));
   const findLink = test => originalLinks.find(test);
   const home = findLink(a => a.textContent.trim() === 'Home');
-  const base = home ? new URL(home.getAttribute('href'), window.location.href) : new URL('./', window.location.href);
+  const base = home ? new URL(home.getAttribute('href'), document.baseURI) : new URL('./', window.location.href);
   const makeLink = (label, href) => { const a = document.createElement('a'); a.href = new URL(href, base).href; a.textContent = label; return a; };
   const findHref = pattern => findLink(a => pattern.test(a.getAttribute('href') || ''))?.getAttribute('href');
   const group = (label, entries, cls) => {
