@@ -257,7 +257,7 @@
     }
     if (hasDogs()) score += p.dogFit === "unknown" ? 0 : -10;
     if (hasCats() && state.residentCat === "solo") {
-      resultsHost.innerHTML = noMatchPanel("Your resident cat may prefer to be the only cat.", "Because your current cat prefers being the only cat, we cannot confidently recommend one of our available bonded pairs without a conversation first. Raymond and Wally also prefer to be the only cats, and even the pairs who are comfortable with other cats need gradual introductions. We recommend speaking with the rescue before deciding whether adding two kittens would be right for your household.");
+      resultsHost.innerHTML = noMatchPanel("Your resident cat may prefer to be the only cat.", "Because your current cat prefers being the only cat, we cannot confidently recommend one of our available bonded pairs without a conversation first. Even pairs who are comfortable with other cats need gradual introductions. We recommend speaking with the rescue before deciding whether adding two kittens would be right for your household.");
       return;
     }
 
