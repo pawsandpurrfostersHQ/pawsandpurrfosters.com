@@ -6624,3 +6624,85 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
 @media(prefers-reduced-motion:reduce) {
   .nav-group > summary,.nav-group > summary::after { transition:none!important; }
 }
+
+
+
+/* Mobile grouped navigation refinement: compact, consistently left-aligned rows. */
+@media (max-width: 850px) {
+  .nav.open {
+    display:flex!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:3px!important;
+    max-height:calc(100dvh - 96px);
+    overflow-y:auto;
+    padding:12px 18px 18px!important;
+    text-align:left!important;
+  }
+  .nav.open > a,
+  .nav.open > a:not(.nav-button) {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    width:100%!important;
+    min-height:44px;
+    margin:0!important;
+    padding:11px 14px!important;
+    border-radius:10px;
+    color:var(--ink)!important;
+    font-size:16px!important;
+    font-weight:650!important;
+    text-align:left!important;
+  }
+  .nav.open > a:hover,
+  .nav.open > a:focus-visible {
+    background:rgba(232,237,228,.72);
+    color:var(--purple-dark)!important;
+  }
+  .nav.open .nav-group {
+    width:100%!important;
+    margin:0!important;
+  }
+  .nav.open .nav-group > summary {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    width:100%!important;
+    min-height:46px;
+    margin:0!important;
+    padding:11px 14px!important;
+    border-radius:10px;
+    font-size:16px!important;
+    text-align:left!important;
+  }
+  .nav.open .nav-group[open] > summary {
+    background:rgba(232,237,228,.58);
+  }
+  .nav.open .nav-group__panel {
+    display:grid!important;
+    gap:1px!important;
+    margin:2px 0 7px 12px!important;
+    padding:4px 0 5px 10px!important;
+    border:0!important;
+    border-left:2px solid rgba(117,98,141,.24)!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  .nav.open .nav-group__panel a {
+    display:flex!important;
+    align-items:center!important;
+    min-height:40px;
+    padding:8px 12px!important;
+    border-radius:8px;
+    color:var(--muted)!important;
+    font-size:14px!important;
+    font-weight:550!important;
+    text-align:left!important;
+  }
+  .nav.open .nav-group__panel a:hover,
+  .nav.open .nav-group__panel a:focus-visible {
+    background:rgba(232,237,228,.72);
+    color:var(--purple-dark)!important;
+  }
+}
