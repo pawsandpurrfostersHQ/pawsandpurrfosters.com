@@ -39,7 +39,7 @@ const ABOUT_STORY = {
     {
       heading: "The People Behind Paws & Purrs",
       paragraphs: [
-        "We’re Michelle and Alistair, a brother-and-sister foster team. Alistair primarily looks after our younger kittens, while Michelle focuses on social media, capturing their personalities through photos, and caring for our older kittens. We each bring something different to the experience, but we share the same dedication to giving every kitten a loving home while they wait for their forever family.",
+        "We’re Michelle and Alastor, a brother-and-sister foster team. Alastor primarily looks after our younger kittens, while Michelle focuses on social media, capturing their personalities through photos, and caring for our older kittens. We each bring something different to the experience, but we share the same dedication to giving every kitten a loving home while they wait for their forever family.",
         "We officially began fostering on February 29, 2024, with No Paws Left Behind Kitty Rescue. Kittens are placed in our home through the rescue, which we're incredibly grateful for. The rescue provides support throughout the fostering and adoption process, including medical care, supplies, and handling adoptions. Our role is to provide each kitten with a loving foster home, get to know their individual personality, and help prospective adopters learn more about finding the right match for their home."
       ]
     },
