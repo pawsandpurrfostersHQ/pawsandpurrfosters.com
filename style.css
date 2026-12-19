@@ -1037,13 +1037,13 @@ footer strong { color: var(--purple-dark); font-family: "Playfair Display", seri
   outline:2px solid var(--purple); outline-offset:3px;
 }
 
-/* Green companion button for adoptable kittens */
-.hero-actions .adoptable-green {
+/* Green companion button for adoption events and locations */
+.hero-actions .locations-green {
   background:var(--sage);
   color:#fff;
   border-color:var(--sage);
 }
-.hero-actions .adoptable-green:hover {
+.hero-actions .locations-green:hover {
   background:#718b72;
   border-color:#718b72;
 }
