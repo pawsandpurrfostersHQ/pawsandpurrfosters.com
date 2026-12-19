@@ -458,7 +458,7 @@ window.initPawsAttendeeGalleries = function(root = document) {
 };
 
 function renderEvents() {
-  if (document.querySelector(".events-page")) return; // events-enhancements.js is the sole Events-page card renderer.
+  if (document.querySelector(".events-page") || document.querySelector("#event-featured")) return; // events-enhancements.js is the sole Home and Events featured-event renderer.
   const data = window.PAWS_EVENT_DATA;
   if (!data) return;
   const featured = document.querySelector("#event-featured");
