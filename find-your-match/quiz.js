@@ -24,31 +24,9 @@
       dogFit: "unknown",
       kidFit: { older: "yes", younger: "possible" },
       intro: "They are comfortable around other cats with a proper introduction. Their experience with dogs is unknown, so a dog household should check with the foster team and rescue before considering them.",
-      summary: "The more energetic, curious, outgoing pair. They bring plenty of play and activity, and while both enjoy affection, they are a little more independent than Raymond and Wally.",
-      reason: "You described a home looking for an active, playful pair with a little more independence. Diego and Valentina are social and affectionate, but bring a little more independent energy alongside their curiosity and love of exploring.",
+      summary: "A curious, outgoing pair who bring plenty of play and activity. They are social and affectionate, with a little independence alongside their love of exploring.",
+      reason: "You described a home looking for an active, playful pair with a little more independence. Diego and Valentina are social and affectionate, with plenty of curiosity and a love of exploring.",
       caution: "Their dog compatibility is unknown — they have not had direct experience with dogs. A calm, cat-friendly dog may be a possibility, but this is not a confirmed match."
-    },
-    "harvey-melody": {
-      energy: "calm",
-      affection: "middle",
-      catFit: "yes",
-      dogFit: "no",
-      kidFit: { older: "yes", younger: "no" },
-      intro: "They should do well with other cats with a proper introduction. A home without dogs and without young children is recommended.",
-      summary: "A calmer, more relaxed duo with a little bit of playfulness and a comfortable middle ground for affection.",
-      reason: "You described a home looking for a calmer pair with a balanced amount of affection. Harvey and Melody are sweet, people-focused siblings who enjoy playtime and settling in together.",
-      caution: "Harvey and Melody are not recommended for homes with dogs or young children."
-    },
-    "raymond-wally": {
-      energy: "mixed",
-      affection: "very",
-      catFit: "slow",
-      dogFit: "no",
-      kidFit: { older: "yes", younger: "no" },
-      intro: "They may be able to live with other cats, but they prefer to be the only cats in the home. Because they have returned to foster care, plan for a patient, gradual introduction if you already have cats.",
-      summary: "A very affectionate pair who enjoy people, playtime, and then slowing down for a nap. They may need a little extra patience while settling into a new home.",
-      reason: "You described a home looking for a very affectionate pair with a mix of playfulness and relaxed downtime. Raymond and Wally are people-loving boys who enjoy attention and play, then happily settle in.",
-      caution: "They prefer to be the only cats in the home. They may be okay with resident cats, but introductions should be especially slow and patient. They are not recommended for homes with dogs or young children."
     }
   };
 
@@ -74,7 +52,7 @@
       seen.add(key);
       pairs.push({
         key,
-        kittens: ids.map(id => byId.get(id)).sort((a,b) => ["diego","valentina","harvey","melody","raymond","wally"].indexOf(a.id)-["diego","valentina","harvey","melody","raymond","wally"].indexOf(b.id)),
+        kittens: ids.map(id => byId.get(id)).sort((a,b) => a.name.localeCompare(b.name)),
         profile: MATCH_PROFILES[key]
       });
     }
@@ -321,7 +299,7 @@
   }
 
   function noMatchPanel(title, message) {
-    return '<section class="quiz-no-match"><h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(message) + '</p><div class="quiz-external-links"><a href="' + RESCUE_PETFINDER + '" target="_blank" rel="noopener noreferrer">See all rescue pets on Petfinder</a><a href="' + RESCUE_SITE + '" target="_blank" rel="noopener noreferrer">Visit the rescue’s adoption page</a></div></section>';
+    return '<section class="quiz-no-match"><h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(message) + '</p><div class="quiz-external-links"><a href="' + RESCUE_PETFINDER + '" target="_blank" rel="noopener noreferrer">View No Paws Left Behind Kitty Rescue’s Petfinder listings</a><a href="' + RESCUE_SITE + '" target="_blank" rel="noopener noreferrer">Visit No Paws Left Behind Kitty Rescue’s adoption page</a></div></section>';
   }
 
   function renderResults() {
@@ -346,14 +324,24 @@
     }
 
     if (hasDogs()) {
-      const possible = pairs.find(p => p.key === "diego-valentina");
-      resultsHost.innerHTML = (hasOtherPets() ? '<section class="quiz-info-panel"><h3>A note about other pets in your home</h3><p>We have limited information about how our foster kittens may do with other types of animals, including birds, small animals, and other pets. You are welcome to contact us with questions so we can talk through your household. The potential pair below is not a confirmed match for other species.</p></section>' : "") + '<section class="quiz-no-match"><h3>We don’t currently have a confirmed dog-friendly pair.</h3><p>Diego and Valentina may be the best pair to start a conversation about. They are outgoing, curious, and comfortable around other cats, but their experience with dogs is very limited or unknown. A calm, cat-friendly dog may be a possibility, but we cannot confirm that they will be comfortable living with one. Harvey and Melody, and Raymond and Wally, are not recommended for homes with dogs; they have little to no positive dog experience, and dogs at adoption events can make them nervous. These are only the kittens we personally foster; No Paws Left Behind Kitty Rescue has many other kittens cared for by wonderful fellow foster homes.</p><p><a href="./#contact">Contact us with questions about Diego and Valentina.</a></p></section>' + (possible ? pairCard(possible, "Not a confirmed match: Diego and Valentina have little to no direct experience living with dogs. A calm, cat-friendly dog may be a possibility, but their comfort around a dog cannot be guaranteed.", "They are the most promising pair among our current fosters to discuss for a dog household because they are outgoing and comfortable around other cats. Their dog compatibility remains unknown, so a conversation and careful planning would be essential.") : "");
+      const possible = pairs.find(pair => pair.profile.dogFit === "unknown");
+      const possibleNames = possible ? possible.kittens.map(kitten => kitten.name).join(" and ") : "";
+      const otherPetNote = hasOtherPets()
+        ? '<section class="quiz-info-panel"><h3>A note about other pets in your home</h3><p>We have limited information about how our foster kittens may do with other types of animals, including birds, small animals, and other pets. You are welcome to contact us with questions so we can talk through your household.</p></section>'
+        : "";
+      const message = possible
+        ? possibleNames + " may be the best pair to start a conversation about. They are outgoing and curious, but their experience living with dogs is unknown. A calm, cat-friendly dog may be a possibility; compatibility cannot be confirmed."
+        : "We do not currently have a pair with confirmed dog compatibility. Please check the rescue’s wider adoption listings for other possibilities.";
+      resultsHost.innerHTML = otherPetNote + '<section class="quiz-no-match"><h3>We don’t currently have a confirmed dog-friendly pair.</h3><p>' + escapeHtml(message) + '</p><p>For other available cats and kittens, visit No Paws Left Behind Kitty Rescue’s adoption listings.</p><p><a href="./#contact">Contact us with questions about our current foster kittens.</a></p></section>' + (possible ? pairCard(possible, "Not a confirmed match: this pair has not had direct experience living with dogs.", "Their dog compatibility is unknown, so a conversation and careful planning would be essential.") : "");
       return;
     }
 
     if (state.children === "younger" || state.children === "mixed") {
-      const possible = pairs.find(p => p.key === "diego-valentina");
-      resultsHost.innerHTML = noMatchPanel("We don’t have a confirmed match for a home with young children.", "Harvey and Melody, and Raymond and Wally, are not recommended for homes with young children. Diego and Valentina may be worth discussing, but their compatibility with younger children has not been directly established. Please ask the foster team and rescue before deciding.") + (possible ? pairCard(possible, "Their profile lists younger-child compatibility as possible, with no direct experience. This is not a confirmed match.", "Diego and Valentina are the only pair whose profiles leave room for a conversation about younger children; please confirm with the rescue before moving forward.") : "");
+      const possible = pairs.find(pair => pair.profile.kidFit?.younger === "possible");
+      const message = possible
+        ? "We do not have a confirmed match for a home with young children. " + possible.kittens.map(kitten => kitten.name).join(" and ") + " may be worth discussing, but their compatibility with younger children has not been directly established. Please ask the foster team and rescue before deciding."
+        : "We do not currently have a confirmed match for a home with young children. Please check No Paws Left Behind Kitty Rescue’s wider adoption listings for other possibilities.";
+      resultsHost.innerHTML = noMatchPanel("We don’t have a confirmed match for a home with young children.", message) + (possible ? pairCard(possible, "Their profile does not confirm compatibility with younger children. Please discuss your household with the foster team and rescue.") : "");
       return;
     }
 
