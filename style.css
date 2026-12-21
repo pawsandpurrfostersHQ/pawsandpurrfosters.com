@@ -6794,3 +6794,28 @@ a,
   .kitten-moment-badge--seasonal{max-width:calc(100% - 8px);}
   .kitten-moment-badge--christmas{box-shadow:0 3px 10px rgba(139,52,61,.16);}
 }
+
+
+/* Final mobile-only override: keep the First Christmas celebration badge genuinely compact. */
+@media (max-width:600px) {
+  .card-photo-wrap .kitten-moment-badges {
+    left:8px !important;
+    right:8px !important;
+    top:8px !important;
+    gap:5px !important;
+    align-items:flex-start !important;
+  }
+  .card-photo-wrap .kitten-moment-badge,
+  .card-photo-wrap .kitten-moment-badge--christmas {
+    box-sizing:border-box !important;
+    display:inline-flex !important;
+    width:auto !important;
+    max-width:min(190px, calc(100% - 8px)) !important;
+    padding:4px 7px !important;
+    font-size:9px !important;
+    line-height:1.12 !important;
+    letter-spacing:0 !important;
+    white-space:normal !important;
+    text-align:left !important;
+  }
+}
