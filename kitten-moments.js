@@ -32,12 +32,7 @@ function renderBadges(k){
  return '<div class="kitten-moment-badges" aria-label="Kitten updates">'+visible.map(b=>'<span class="kitten-moment-badge kitten-moment-badge--'+String(b.type).replace(/[^a-z-]/g,"")+(b.type==="seasonal"?' kitten-moment-badge--seasonal':'')+(b.type==="seasonal"&&/Christmas/.test(b.label)?' kitten-moment-badge--christmas':'')+'"'+(b.type==="seasonal"?' data-seasonal-badge="true"':'')+'>'+String(b.label).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))+'</span>').join("")+'</div>';
 }
 function attachBadgeDismissal(root=document){
- root.querySelectorAll("[data-seasonal-badge]").forEach(node=>{
-  if(node.dataset.dismissBound)return;node.dataset.dismissBound="true";
-  const remove=()=>{node.remove();const wrap=node.parentElement;if(wrap&&!wrap.children.length)wrap.remove()};
-  node.addEventListener("animationend",remove,{once:true});
-  window.setTimeout(remove,7200);
- });
+ // Seasonal badges remain visible for the full holiday window; do not auto-dismiss.
 }
 window.PAWS_KITTEN_MOMENTS={getBadges,getJourney,renderBadges,attachBadgeDismissal};
 })();
