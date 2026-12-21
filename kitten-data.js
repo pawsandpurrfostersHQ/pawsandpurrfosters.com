@@ -24,7 +24,7 @@ appRoot.PAWS_AVAILABLE_KITTEN_STATUSES = new Set([
 appRoot.PAWS_KITTENS = [
   {
     "id": "diego",
-    "bio": "Meet Diego! Diego is a super outgoing, playful kitten who spends his days running, jumping, wrestling, and climbing with his siblings. He loves carrying toys around in his mouth and proudly showing them off. He’s also quite vocal and loves chatting with his people, making sure he always has something to say! Diego is very social, loves attention, and always wants to be part of whatever is happening. Despite his playful energy, he’s also a big lap cat who loves settling in for cuddles. He also enjoys going on harness walks around pet stores and is always excited for the chance to explore!",
+    "bio": "Meet Diego! Diego is a super outgoing, playful boy who loves his toys, especially carrying them around in his mouth and proudly showing them off! He is quite the chatterbox and loves talking to his people, making sure he is always part of the conversation. He is incredibly social, loves attention, and is happiest when he is close to his favorite people. While he may not be the biggest snuggler, he is definitely a lap cat who will happily come looking for pets and affection when he is ready. If you are relaxing, chances are Diego will not be far behind! He is also harness-trained and loves exploring and going on walks around pet stores.",
     "name": "Diego",
     "image": "assets/kittens/diego-1797636114410-1.jpg",
     "gender": "Male",
@@ -84,7 +84,7 @@ appRoot.PAWS_KITTENS = [
   },
   {
     "id": "valentina",
-    "bio": "Meet Valentina! Valentina is a confident, playful kitten who loves exploring and being curious about everything around her. She’s not afraid of much and will happily walk right up to people asking for attention. She’s incredibly social and affectionate, often purring almost instantly when you pet her. Valentina is also quite the chatterbox and loves talking to her people, always having something to say! She truly is the best of both worlds, balancing her playful, adventurous side with plenty of affection. She also absolutely loves her harness and is a natural at walking around pet stores, always excited to explore new places!",
+    "bio": "Meet Valentina! Valentina is a confident, outgoing girl with a bold personality and a whole lot of curiosity! She is not afraid of much and loves exploring everything around her. She is quite the chatterbox and always has something to say, whether she is right beside you or talking to you from across the house. She has an independent side and definitely knows what she wants, but she is also very affectionate and loves coming to her people for pets, attention, and lap time. She may not be the biggest snuggler, but she is always happy to keep you company and spend time with you. She is also harness-trained and loves going on walks and exploring pet stores.",
     "name": "Valentina",
     "image": "assets/kittens/valentina-1797636114452-2.jpg",
     "gender": "Female",
@@ -107,7 +107,7 @@ appRoot.PAWS_KITTENS = [
     },
     "birthday": "2026-03-24",
     "videoUrl": "",
-    "idealHome": "Valentina will do best in a loving home where she can get plenty of attention, affection, and cuddles. She's a sweet, affectionate girl who would be happy with a single person or a family, with or without children. She may do well with children, although she hasn't had direct experience with them. She should be fine with other cats with a proper introduction, and while she hasn't had direct experience with dogs, she may do well with a calm, cat-friendly dog if introductions are handled patiently. Most of all, Valentina wants a home where she'll be loved, included, and given all the cuddles and attention she could ask for.",
+    "idealHome": "Valentina will do best in a loving home where she can get plenty of attention, affection, and cuddles. She's a sweet, affectionate girl who would be happy with a single person or a family, with or without children. She may do well with children, although she hasn't had direct experience with them. She should be fine with other cats with a proper introduction, and while she hasn't had direct experience with dogs, she may do well with a calm, cat-friendly dog if introductions are handled patiently. Most of all, Valentina wants a home where she'll be loved, included, and given all the attention she could ask for.",
     "profileUrl": "kittens/profile-template.html?id=valentina",
     "description": "A confident and affectionate kitten who loves attention and keeps the room full of energy.",
     "whereToMeet": "",
@@ -144,7 +144,7 @@ appRoot.PAWS_KITTENS = [
   },
   {
     "id": "harvey",
-    "bio": "Meet Harvey! Harvey is a very affectionate kitten who loves people and is happiest when he is being held or included in whatever is going on around him. He loves to play and enjoys just about every toy you can offer, but once he has worn himself out, he is happiest making biscuits on a soft blanket nearby. He is very food motivated and gets super excited for mealtimes.",
+    "bio": "Meet Harvey! Harvey is a big lovebug whose two favorite things in the world are people and food! He is incredibly affectionate, never turns down pets, and is almost always purring when you give him attention. He absolutely loves being picked up and will happily give you hugs whenever he gets the chance. Whether you are sitting on the couch, relaxing, or laying down, Harvey will almost always be right there beside you. He also loves playing with his toys and especially enjoys puzzle toys that let him work for his favorite treats. He is a BIG foodie who gets so excited for mealtime and is always ready for his next tasty snack!",
     "name": "Harvey",
     "image": "assets/kittens/harvey-1797636114488-3.jpg",
     "gender": "Male",
@@ -205,7 +205,7 @@ appRoot.PAWS_KITTENS = [
   },
   {
     "id": "melody",
-    "bio": "Meet Melody! Melody is a sweet, confident, and incredibly affectionate kitten who absolutely adores people—they are her whole world. She loves being involved in whatever you are doing, being held, and following her people around. Although she is smaller than her siblings, her tiny size does not hold her back in the slightest. She is fearless, playful, and always ready to join in the fun.",
+    "bio": "Meet Melody! Melody is a sweet, confident girl who absolutely adores people and loves being wherever they are! She never turns down pets, loves being picked up, and is always happy to come find you for attention, kisses, and a little extra love. She is incredibly affectionate and loves curling up with her people, whether you are relaxing on the couch or settling in for the night. Although she is still on the smaller side, she certainly does not let that slow her down and is always ready to join in on the fun! She loves playing, exploring, and spending time with her favorite people. She is also quite the foodie and gets especially excited for mealtime, treats, and just about anything tasty!",
     "name": "Melody",
     "image": "assets/kittens/melody-1797636114525-4.jpg",
     "gender": "Female",
