@@ -6776,3 +6776,21 @@ a,
 .hero-carousel{
   touch-action:manipulation;
 }
+
+
+/* Keep celebration badges compact on narrow kitten cards. */
+@media (max-width:600px){
+  .kitten-moment-badges{left:10px;right:10px;top:10px;gap:6px;}
+  .kitten-moment-badge{
+    font-size:11px;
+    line-height:1.15;
+    letter-spacing:.015em;
+    padding:6px 9px;
+    max-width:calc(100% - 8px);
+    width:fit-content;
+    white-space:normal;
+    text-align:center;
+  }
+  .kitten-moment-badge--seasonal{max-width:calc(100% - 8px);}
+  .kitten-moment-badge--christmas{box-shadow:0 3px 10px rgba(139,52,61,.16);}
+}
