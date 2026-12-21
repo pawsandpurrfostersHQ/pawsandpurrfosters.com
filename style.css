@@ -6187,9 +6187,8 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
   animation:kitten-seasonal-glow 3s ease-in-out infinite;
 }
 .kitten-moment-badge--seasonal::before{
-  content:"✦";
-  margin-right:5px;
-  color:#9a7ab8;
+  content:none;
+  display:none;
   animation:kitten-sparkle-twinkle 1.8s ease-in-out infinite;
 }
 @keyframes kitten-new-photo-sparkle{
