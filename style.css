@@ -6759,3 +6759,18 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
   color:#8b343d;
   box-shadow:0 4px 16px rgba(139,52,61,.22),0 0 0 2px rgba(255,255,255,.5);
 }
+
+
+/* Prevent accidental double-tap zoom while preserving pinch-to-zoom accessibility. */
+html{
+  touch-action:manipulation;
+}
+button,
+a,
+[role="button"],
+.kitten-track,
+.all-litters__cards,
+.alumni-cards,
+.hero-carousel{
+  touch-action:manipulation;
+}
