@@ -6750,3 +6750,12 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
   top:auto;
   left:auto;
 }
+
+
+/* First Christmas gets its own festive treatment while keeping the shared badge layout. */
+.kitten-moment-badge--christmas{
+  border:1px solid rgba(255,255,255,.95);
+  background:linear-gradient(115deg,#fff7ed 0%,#f4e8e4 42%,#e8f0e5 100%);
+  color:#8b343d;
+  box-shadow:0 4px 16px rgba(139,52,61,.22),0 0 0 2px rgba(255,255,255,.5);
+}
