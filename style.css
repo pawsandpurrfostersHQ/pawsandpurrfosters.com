@@ -6744,11 +6744,13 @@ body.events-page #event-featured .event-feature-details.event-coming-soon p.comi
   white-space:normal;
 }
 .kitten-moment-badge--seasonal{
-  position:absolute;
-  right:12px;
-  bottom:12px;
+  position:relative;
   top:auto;
+  right:auto;
+  bottom:auto;
   left:auto;
+  max-width:100%;
+  white-space:normal;
 }
 
 
